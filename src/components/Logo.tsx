@@ -1,14 +1,21 @@
-/** Wordmark + simple mark (speech bubble with a check). Replace with the real logo later: [LOGO_SVG]. */
+/**
+ * Brand logo: the emblem image (public/brand/logo-mark.*) + the name as real text
+ * (crisp at any size, and readable by screen readers / search engines).
+ * The full logo with text is in public/brand/logo-full.png.
+ */
 export default function Logo({ dark = false }: { dark?: boolean }) {
   return (
     <span className="inline-flex items-center gap-2">
-      <svg viewBox="0 0 40 40" className="size-9 shrink-0" aria-hidden="true">
-        <rect width="40" height="40" rx="11" fill={dark ? '#F2B33D' : '#13203B'} />
-        <path d="M10 13.5A3.5 3.5 0 0 1 13.5 10h13a3.5 3.5 0 0 1 3.5 3.5v9a3.5 3.5 0 0 1-3.5 3.5H19l-5.5 4.5V26h0A3.5 3.5 0 0 1 10 22.5z" fill={dark ? '#13203B' : '#F2B33D'} />
-        <path d="m15.5 18 3 3 6-6" fill="none" stroke={dark ? '#F2B33D' : '#13203B'} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-      <span className={`font-display text-[19px] font-bold leading-none ${dark ? 'text-white' : 'text-navy'}`}>
-        Mahorat<span className={`${dark ? 'text-gold' : 'text-blue'} ${dark ? '' : 'hidden min-[420px]:inline'}`}> Academy</span>
+      <span className={dark ? 'grid shrink-0 place-items-center rounded-xl bg-white p-1' : 'shrink-0'}>
+        <picture>
+          <source srcSet="/brand/logo-mark.webp" type="image/webp" />
+          <img src="/brand/logo-mark.png" alt="" width={40} height={44} className="block h-11 w-10" decoding="async" />
+        </picture>
+      </span>
+      <span className={`font-display text-[19px] font-bold uppercase leading-none tracking-wide ${dark ? 'text-white' : 'text-navy'}`}>
+        Mahorat
+        {/* brand orange from the logo; darkened on white so it passes contrast (large bold text) */}
+        <span className={`${dark ? 'text-gold' : 'hidden text-[#a8690f] sm:inline'}`}> Academy</span>
       </span>
     </span>
   );

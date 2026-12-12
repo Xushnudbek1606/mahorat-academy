@@ -33,7 +33,6 @@ Then replace the remaining placeholders (search the project for `[`):
 | `[YOUR_DOMAIN]` | `index.html`, `public/robots.txt`, `public/sitemap.xml` |
 | `[PRIVACY_POLICY_URL]` | `src/config.ts` |
 | `[COMPENSATION_RULES_LINK]` | `src/components/Pricing.tsx` (official source for the 50% rule) |
-| `[LOGO_SVG]` | `src/components/Logo.tsx`, `public/favicon.svg`, `public/apple-touch-icon.png`, `public/og-image.png` |
 
 **Never put API keys in `src/` or `VITE_*` variables** — they are shipped to the browser. The Izohchi AI key (Phase 2) will live only on the backend.
 
@@ -136,5 +135,7 @@ Lighthouse (mobile, local production build): Performance 99, Accessibility 100, 
 
 - **Phase 2:** 3D simulator (Level A builder, Level B driver) + Lite 2D mode, Izohchi chat trial with backend proxy (mock mode), level quiz.
 - **Phase 3:** B2B section and form, certificate check, PWA offline, leaderboard, payments.
+
+Logo files are in `public/brand/` (`logo-full.png` = full logo, `logo-mark.*` = emblem only, used in the header and footer). The favicon and `apple-touch-icon.png` are the emblem on a white square.
 
 See `CREDITS.md` for fonts, icons and assets.
