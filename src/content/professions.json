@@ -1,0 +1,17 @@
+{
+  "_note": "icon = a lucide-react icon key registered in src/lib/icons.ts. Order here = order on the page.",
+  "professions": [
+    { "id": "driver",      "icon": "truck",        "uz": "Haydovchi" },
+    { "id": "builder",     "icon": "hardHat",      "uz": "Quruvchi" },
+    { "id": "nurse",       "icon": "stethoscope",  "uz": "Hamshira" },
+    { "id": "electrician", "icon": "zap",          "uz": "Elektrik" },
+    { "id": "welder",      "icon": "flame",        "uz": "Payvandchi" },
+    { "id": "plumber",     "icon": "droplets",     "uz": "Santexnik" },
+    { "id": "cook",        "icon": "chefHat",      "uz": "Oshpaz" },
+    { "id": "factory",     "icon": "factory",      "uz": "Zavod ishchisi" },
+    { "id": "farm",        "icon": "tractor",      "uz": "Ferma ishchisi" },
+    { "id": "mechanic",    "icon": "wrench",       "uz": "Avtomexanik" },
+    { "id": "teacher",     "icon": "graduationCap","uz": "O'qituvchi" },
+    { "id": "warehouse",   "icon": "warehouse",    "uz": "Ombor ishchisi" }
+  ]
+}

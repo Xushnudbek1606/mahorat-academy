@@ -1,0 +1,37 @@
+{
+  "months": [
+    {
+      "month": 1,
+      "title": "Omon qolish asoslari",
+      "summary": "Yangi davlatda birinchi kunlardanoq kerak bo'ladigan so'zlar.",
+      "weeks": [
+        { "week": 1, "title": "Salomlashish va tanishish", "text": "O'zingizni tanishtirish, iltimos va rahmat aytish." },
+        { "week": 2, "title": "Raqamlar, vaqt va pul", "text": "Soat, sana, narx va ish haqi haqida gapirish." },
+        { "week": 3, "title": "Yo'l so'rash", "text": "Manzil, transport va yo'nalishlar." },
+        { "week": 4, "title": "Kundalik vaziyatlar", "text": "Do'kon, yotoqxona, dorixona, shifokor." }
+      ]
+    },
+    {
+      "month": 2,
+      "title": "Ish joyida",
+      "summary": "Kasbingizdagi asboblar, xavfsizlik va ish tartibi.",
+      "weeks": [
+        { "week": 5, "title": "Asbob-uskunalar", "text": "Kasbingizdagi asosiy asboblar va materiallar nomi." },
+        { "week": 6, "title": "Xavfsizlik", "text": "Ogohlantirishlar, himoya vositalari, favqulodda holatlar." },
+        { "week": 7, "title": "Nosozlik haqida xabar berish", "text": "Muammoni tushuntirish va yordam so'rash." },
+        { "week": 8, "title": "Smenalar va jadval", "text": "Ish vaqti, tanaffus, smenani topshirish." }
+      ]
+    },
+    {
+      "month": 3,
+      "title": "Mustaqil ishlash",
+      "summary": "Hujjatlar, tekshiruvlar va ishga kirish suhbati.",
+      "weeks": [
+        { "week": 9, "title": "Hujjatlar", "text": "Shartnoma, ish vizasi, yuk hujjatlari, hisobotlar." },
+        { "week": 10, "title": "Politsiya va tekshiruvlar", "text": "Savollarga xotirjam va to'g'ri javob berish." },
+        { "week": 11, "title": "Telefon va ratsiya", "text": "Telefonda va ratsiyada aniq gaplashish." },
+        { "week": 12, "title": "Yakuniy suhbat va sertifikat", "text": "Ishga kirish suhbati simulyatsiyasi va sertifikat." }
+      ]
+    }
+  ]
+}

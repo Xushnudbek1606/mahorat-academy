@@ -1,0 +1,140 @@
+# Mahorat Academy — landing page
+
+"Xorijda ishlash uchun kasbiy til — 3 oyda." Website for a 3-month work-language course for Uzbek workers going abroad.
+
+**Status: Phase 1** — landing page (hero, phrase demo with audio, simulator teaser, 12-week programme, pricing with calculator, FAQ, footer), Latin/Cyrillic toggle, Telegram CTAs.
+
+## Run it
+
+Needs Node.js 18+.
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # type-check + production build into dist/
+npm run preview    # serve dist/ locally
+```
+
+`dist/` is a static site: deploy it to Vercel, Netlify, Cloudflare Pages or any web server.
+
+### Configuration
+
+Copy `.env.example` to `.env` and set:
+
+| Variable | Meaning |
+|---|---|
+| `VITE_TELEGRAM_BOT_URL` | Your bot link, e.g. `https://t.me/MahoratBot` |
+
+Then replace the remaining placeholders (search the project for `[`):
+
+| Placeholder | Where |
+|---|---|
+| `[BOT_USERNAME]` | `src/config.ts` default (or use the env var above) |
+| `[YOUR_DOMAIN]` | `index.html`, `public/robots.txt`, `public/sitemap.xml` |
+| `[PRIVACY_POLICY_URL]` | `src/config.ts` |
+| `[COMPENSATION_RULES_LINK]` | `src/components/Pricing.tsx` (official source for the 50% rule) |
+| `[LOGO_SVG]` | `src/components/Logo.tsx`, `public/favicon.svg`, `public/apple-touch-icon.png`, `public/og-image.png` |
+
+**Never put API keys in `src/` or `VITE_*` variables** — they are shipped to the browser. The Izohchi AI key (Phase 2) will live only on the backend.
+
+## Project structure
+
+```
+src/
+  content/            ← all text content as JSON (edit these, not the components)
+    professions.json  12 professions (id, icon, Uzbek name)
+    languages.json    5 target languages (code, speech code, countries)
+    phrases.json      phrases with translations + Uzbek-letter pronunciation
+    program.json      12-week programme
+    pricing.json      plans, prices, compensation rate
+    faq.json          questions and answers
+  components/         one file per page section
+  lib/
+    translit.ts       Uzbek Latin → Cyrillic converter
+    script.tsx        Latin/Cyrillic context (saved in localStorage)
+    speech.ts         audio: recorded file if present, else Web Speech API
+    analytics.ts      track(event, props) → window.dataLayer
+    content.ts        typed access to the JSON files
+    icons.ts          icon name → lucide icon
+  config.ts           bot link, contacts
+```
+
+### Uzbek text and the script toggle
+
+Write all Uzbek text **once, in Latin** (`o'`, `g'`, `sh`, `ch`). It is converted to Cyrillic automatically by `src/lib/translit.ts`. If a word converts wrongly, add it to `EXCEPTIONS` in that file. Brand names that must stay in Latin go into `PROTECTED`. ALL-CAPS abbreviations (CMR, EN) are never converted.
+
+In components, wrap Uzbek strings with `t()`:
+
+```tsx
+const { t } = useScript();
+<h2>{t("Bepul sinab ko'rish")}</h2>
+```
+
+Foreign phrases (English, Russian, …) are never converted.
+
+## How to add content
+
+### A new phrase
+Add an object to `src/content/phrases.json`:
+
+```json
+{
+  "id": "builder-scaffold",
+  "profession": "builder",
+  "category": "safety",
+  "uz": "Havozani tekshirdim, xavfsiz.",
+  "audio": null,
+  "tr": {
+    "en": { "text": "I checked the scaffolding, it is safe.", "pron": "Ay chekt di skefolding, it iz seyf." },
+    "ru": { "text": "…", "pron": "…", "review": "needs-native-speaker" }
+  }
+}
+```
+
+- `profession`: a profession id, or `"all"` for phrases every worker needs (used to fill the demo up to 3 phrases).
+- `pron`: pronunciation in **Uzbek Latin letters** (no `w`, `c` or English `th`; use `u`/`v`, `k`/`s`, `z`/`d`). It is shown in Cyrillic automatically.
+- `review: "needs-native-speaker"`: keep this until a native speaker has checked the translation; the demo shows a small "being checked" note for such phrases. Remove the field once reviewed.
+- `audio` (optional): recorded files take priority over the browser voice, e.g. `{ "en": "/audio/en/builder-scaffold.mp3" }` with the file in `public/audio/en/`. Slow mode plays the file at 0.65×.
+
+The demo shows the first 3 phrases of the chosen profession (in file order), then fills up with `"all"` phrases.
+
+### A new profession
+1. Add `{ "id": "cleaner", "icon": "sparkles", "uz": "Farrosh" }` to `professions.json`.
+2. If the icon is new, import it from `lucide-react` in `src/lib/icons.ts` and add it to the `icons` map (see https://lucide.dev/icons).
+3. Add at least 3 phrases with `"profession": "cleaner"` to `phrases.json`.
+
+### A new language
+1. Add it to `languages.json`, e.g. `{ "code": "tr", "speech": "tr-TR", "uz": "Turk tili", "short": "TR", "countries": "Turkiya" }`.
+2. Add `"tr"` to the `LangCode` type in `src/lib/content.ts`.
+3. Add `"tr": { "text": …, "pron": … }` to phrases. Phrases without that language are skipped automatically.
+4. If the script is not Latin/Cyrillic/Korean/Chinese, add a `:lang(xx)` font rule in `src/index.css`.
+
+### Levels (Phase 2)
+Simulator levels will live in `src/content/levels/*.json` (steps, NPC lines, accepted answers, keywords). The format will be documented here when Phase 2 lands.
+
+## Audio notes
+
+- Audio uses the browser's built-in voices (Web Speech API) unless a recorded file is given.
+- Voices depend on the phone. Korean and Chinese are sometimes missing on Android. In that case the card explains how to install the voice (Settings → Language → Text-to-speech, Google) instead of failing silently.
+- For the offline PWA (Phase 3) we'll need recorded MP3 files, because browser voices can't be cached.
+
+## Analytics
+
+`track()` in `src/lib/analytics.ts` pushes events to `window.dataLayer`. Add Google Tag Manager (or another tool) in `index.html` to collect them. Current events: `profession_selected`, `language_selected`, `phrase_played`, `telegram_cta_clicked`, `game_teaser_opened`, `script_changed`.
+
+## Honesty rules
+
+- No testimonials, user counts or statistics are shown until real data exists. The testimonials section does not exist yet on purpose.
+- Non-English translations are marked for native-speaker review.
+- The compensation calculator is shown as conditional, with a note to check the current official rules.
+
+## Quality checks (Phase 1)
+
+Lighthouse (mobile, local production build): Performance 99, Accessibility 100, Best Practices 100. SEO is 83 only because `[YOUR_DOMAIN]` placeholders make the canonical and robots.txt invalid; it goes up once you fill them in.
+
+## Roadmap
+
+- **Phase 2:** 3D simulator (Level A builder, Level B driver) + Lite 2D mode, Izohchi chat trial with backend proxy (mock mode), level quiz.
+- **Phase 3:** B2B section and form, certificate check, PWA offline, leaderboard, payments.
+
+See `CREDITS.md` for fonts, icons and assets.

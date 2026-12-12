@@ -1,0 +1,73 @@
+@import 'tailwindcss';
+
+/* Brand tokens → Tailwind utilities (bg-navy, text-blue, bg-gold, bg-bg …) */
+@theme {
+  --color-navy: #13203b;
+  --color-navy-2: #1d2d50;
+  --color-blue: #2f6bdb;
+  --color-blue-dark: #2255b8;
+  --color-gold: #f2b33d;
+  --color-gold-soft: #fdf1d8;
+  --color-bg: #f6f7fa;
+  --color-ink: #13203b;
+  --color-muted: #4a5674; /* 7.0:1 on white */
+  --color-line: #e2e6ee;
+
+  --font-display: 'Space Grotesk Variable', 'Plus Jakarta Sans Variable', system-ui, Roboto, 'Noto Sans', sans-serif;
+  --font-sans: 'Plus Jakarta Sans Variable', system-ui, Roboto, 'Noto Sans', sans-serif;
+}
+
+/*
+ * Space Grotesk and Plus Jakarta Sans have no (full) Cyrillic. In Cyrillic mode,
+ * and for Russian phrases, use Manrope so glyphs never mix between fonts.
+ */
+html[data-script='cyrl'] {
+  --font-display: 'Manrope Variable', system-ui, Roboto, sans-serif;
+  --font-sans: 'Manrope Variable', system-ui, Roboto, sans-serif;
+}
+:lang(ru) { font-family: 'Manrope Variable', system-ui, Roboto, sans-serif; }
+:lang(ko) { font-family: system-ui, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; }
+:lang(zh) { font-family: system-ui, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+body {
+  @apply bg-bg font-sans text-ink antialiased;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+h1, h2, h3 { @apply font-display; letter-spacing: -0.01em; }
+
+/* Section anchors land below the sticky header */
+section[id] { scroll-margin-top: 72px; }
+
+/* Visible, consistent keyboard focus */
+:focus-visible {
+  outline: 3px solid var(--color-blue);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+.on-dark :focus-visible { outline-color: var(--color-gold); }
+
+/* Reusable pieces (Tailwind v4 custom utilities, so they can be combined with others) */
+@utility container-x { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl px-5 py-3 text-[17px] font-bold transition
+    select-none active:scale-[0.98] disabled:opacity-60;
+}
+@utility btn-gold { @apply btn bg-gold text-navy shadow-[0_5px_0_#c98d1c] hover:brightness-105 active:translate-y-1 active:shadow-[0_1px_0_#c98d1c]; }
+@utility btn-blue { @apply btn bg-blue text-white hover:bg-blue-dark; }
+@utility btn-ghost { @apply btn border-2 border-line bg-white text-navy hover:border-blue; }
+@utility eyebrow { @apply text-sm font-bold uppercase tracking-wider text-blue; }
+@utility section-title { @apply text-[28px] font-bold leading-tight text-navy sm:text-4xl; }
+@utility card { @apply rounded-3xl border border-line bg-white; }
+
+dialog::backdrop { background: rgb(19 32 59 / 0.6); }

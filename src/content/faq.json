@@ -1,0 +1,25 @@
+{
+  "items": [
+    {
+      "q": "Men kompyuterni bilmayman. O'rgana olamanmi?",
+      "a": "Ha. Kompyuter kerak emas — hammasi telefonda va Telegramda ishlaydi. Tugmani bosasiz, iborani eshitasiz va takrorlaysiz. Tugmalar va harflar katta qilingan."
+    },
+    {
+      "q": "Internetsiz ishlaydimi?",
+      "a": "Hozircha darslar uchun internet kerak. Sayt kuchsiz internetda ham tez ochiladigan qilib yaratilgan. Saqlangan iboralarni internetsiz tinglash imkoniyati tez orada qo'shiladi."
+    },
+    {
+      "q": "Men 50 yoshdaman. Ulguramanmi?",
+      "a": "Ha. Kursda og'ir grammatika yo'q. 70% vaqt ishda kerak bo'ladigan tayyor iboralarga ajratilgan. Kuniga 20–30 daqiqa mashq qilsangiz kifoya. Iborani sekin tezlikda ham eshitishingiz mumkin."
+    },
+    {
+      "q": "Qaysi davlatlar uchun?",
+      "a": "Tilni ish qaysi davlatda bo'lishiga qarab tanlaysiz:",
+      "languagesList": true
+    },
+    {
+      "q": "Qanday to'layman?",
+      "a": "To'lovni Payme, Click yoki Uzcard/Humo kartasi orqali qilasiz. Avval bepul tarifdan boshlab, kurs sizga mos kelishini tekshirib ko'ring."
+    }
+  ]
+}

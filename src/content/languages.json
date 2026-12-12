@@ -1,0 +1,10 @@
+{
+  "_note": "speech = BCP-47 code passed to the Web Speech API. countries = shown in the FAQ.",
+  "languages": [
+    { "code": "en", "speech": "en-US", "uz": "Ingliz tili", "short": "EN", "countries": "Buyuk Britaniya va boshqa ingliz tilli davlatlar" },
+    { "code": "ru", "speech": "ru-RU", "uz": "Rus tili",    "short": "RU", "countries": "Rossiya, Qozog'iston va MDH davlatlari" },
+    { "code": "de", "speech": "de-DE", "uz": "Nemis tili",  "short": "DE", "countries": "Germaniya, Avstriya" },
+    { "code": "ko", "speech": "ko-KR", "uz": "Koreys tili", "short": "KO", "countries": "Janubiy Koreya" },
+    { "code": "zh", "speech": "zh-CN", "uz": "Xitoy tili",  "short": "ZH", "countries": "Xitoy" }
+  ]
+}

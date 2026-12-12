@@ -1,0 +1,37 @@
+{
+  "_note": "Prices in so'm. compensationRate = share the state may compensate IF the rule applies (shown as conditional).",
+  "currency": "so'm",
+  "compensationRate": 0.5,
+  "plans": [
+    {
+      "id": "free",
+      "name": "Bepul",
+      "price": 0,
+      "period": "",
+      "features": ["1-oy darslari", "50 ta asosiy ibora", "Izohchi AI: kuniga 3 ta savol"],
+      "cta": "Bepul boshlash",
+      "start": "plan_free"
+    },
+    {
+      "id": "monthly",
+      "name": "Oylik",
+      "price": 149000,
+      "period": "oyiga",
+      "features": ["Barcha darslar va iboralar", "Kasbingiz bo'yicha mashqlar", "Izohchi AI bilan ko'proq savollar", "Simulyator smenalari"],
+      "cta": "Oylik tarifni tanlash",
+      "start": "plan_monthly"
+    },
+    {
+      "id": "full",
+      "name": "To'liq kurs — 3 oy",
+      "price": 349000,
+      "period": "3 oy uchun",
+      "compareAt": 447000,
+      "badge": "22% tejaysiz",
+      "highlight": true,
+      "features": ["Oylik tarifdagi hamma narsa", "Yakuniy suhbat simulyatsiyasi", "Sertifikat", "Bir martalik to'lov"],
+      "cta": "To'liq kursni tanlash",
+      "start": "plan_full"
+    }
+  ]
+}

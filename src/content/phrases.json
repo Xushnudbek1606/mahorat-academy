@@ -1,0 +1,1391 @@
+{
+  "_note": "Non-English translations are marked review=needs-native-speaker. 'pron' is written in Uzbek Latin letters and auto-converted to Cyrillic in the UI. 'audio' may hold per-language file paths later, e.g. {\"en\": \"/audio/en/all-danger.mp3\"}.",
+  "phrases": [
+    {
+      "id": "all-danger",
+      "profession": "all",
+      "category": "safety",
+      "uz": "Ehtiyot bo'ling! Xavfli hudud.",
+      "audio": null,
+      "tr": {
+        "en": {
+          "text": "Be careful! Danger zone.",
+          "pron": "Bi kerful! Deynjer zoun."
+        },
+        "ru": {
+          "text": "Осторожно! Опасная зона.",
+          "pron": "Astarojna! Apasnaya zona.",
+          "review": "needs-native-speaker"
+        },
+        "de": {
+          "text": "Vorsicht! Gefahrenbereich.",
+          "pron": "Forzixt! Gefaarenberayx.",
+          "review": "needs-native-speaker"
+        },
+        "ko": {
+          "text": "조심하세요! 위험 구역입니다.",
+          "pron": "Josimhaseyo! Vihom guyogimnida.",
+          "review": "needs-native-speaker"
+        },
+        "zh": {
+          "text": "小心！危险区域。",
+          "pron": "Syaosin! Veysyan chyuyuy.",
+          "review": "needs-native-speaker"
+        }
+      }
+    },
+    {
+      "id": "all-ppe",
+      "profession": "all",
+      "category": "safety",
+      "uz": "Himoya kaskasi va qo'lqop kiying.",
+      "audio": null,
+      "tr": {
+        "en": {
+          "text": "Wear a safety helmet and gloves.",
+          "pron": "Uer e seyfti helmet end glavz."
+        },
+        "ru": {
+          "text": "Наденьте защитную каску и перчатки.",
+          "pron": "Nadente zashitnuyu kasku i perchatki.",
+          "review": "needs-native-speaker"
+        },
+        "de": {
+          "text": "Tragen Sie einen Schutzhelm und Handschuhe.",
+          "pron": "Tragen zi aynen shuts-helm unt hant-shue.",
+          "review": "needs-native-speaker"
+        },
+        "ko": {
+          "text": "안전모와 장갑을 착용하세요.",
+          "pron": "Anjonmova janggabul chagyonghaseyo.",
+          "review": "needs-native-speaker"
+        },
+        "zh": {
+          "text": "请戴好安全帽和手套。",
+          "pron": "Ching day xao anchyuanmao xe shoutao.",
+          "review": "needs-native-speaker"
+        }
+      }
+    },
+    {
+      "id": "all-ambulance",
+      "profession": "all",
+      "category": "emergency",
+      "uz": "Tez yordam chaqiring, kimdir jarohat oldi.",
+      "audio": null,
+      "tr": {
+        "en": {
+          "text": "Call an ambulance, someone is injured.",
+          "pron": "Kol en embyulens, samuan iz injerd."
+        },
+        "ru": {
+          "text": "Вызовите скорую помощь, есть пострадавший.",
+          "pron": "Vizavite skoruyu pomosh, yest pastradavshiy.",
+          "review": "needs-native-speaker"
+        },
+        "de": {
+          "text": "Rufen Sie einen Krankenwagen, jemand ist verletzt.",
+          "pron": "Rufen zi aynen krankenvagen, yemant ist ferletst.",
+          "review": "needs-native-speaker"
+        },
+        "ko": {
+          "text": "구급차를 불러 주세요, 다친 사람이 있어요.",
+          "pron": "Gugupcharul bulo juseyo, dachin sarami issoyo.",
+          "review": "needs-native-speaker"
+        },
+        "zh": {
+          "text": "请叫救护车，有人受伤了。",
+          "pron": "Ching jyao jyuxuche, yo jen shoushang le.",
+          "review": "needs-native-speaker"
+        }
+      }
+    },
+    {
+      "id": "all-slowly",
+      "profession": "all",
+      "category": "communication",
+      "uz": "Tushunmadim, iltimos, sekinroq gapiring.",
+      "audio": null,
+      "tr": {
+        "en": {
+          "text": "I did not understand, please speak slowly.",
+          "pron": "Ay did not anderstend, pliz spik slouli."
+        },
+        "ru": {
+          "text": "Я не понял, говорите, пожалуйста, медленнее.",
+          "pron": "Ya ne ponyal, gavarite, pajalusta, medlenneye.",
+          "review": "needs-native-speaker"
+        },
+        "de": {
+          "text": "Ich habe nicht verstanden, bitte sprechen Sie langsam.",
+          "pron": "Ix habe nixt fershtanden, bitte shprexen zi langzam.",
+          "review": "needs-native-speaker"
+        },
+        "ko": {
+          "text": "이해하지 못했어요. 천천히 말해 주세요.",
+          "pron": "Ihehaji mothessoyo. Chonchonhi malhe juseyo.",
+          "review": "needs-native-speaker"
+        },
+        "zh": {
+          "text": "我没听懂，请说慢一点。",
+          "pron": "Vo mey ting dung, ching shuo man yidyan.",
+          "review": "needs-native-speaker"
+        }
+      }
+    },
+    {
+      "id": "all-shift-end",
+      "profession": "all",
+      "category": "shifts",
+      "uz": "Ish smenasi soat nechada tugaydi?",
+      "audio": null,
+      "tr": {
+        "en": {
+          "text": "What time does the work shift end?",
+          "pron": "Uot taym daz di uork shift end?"
+        },
+        "ru": {
+          "text": "Во сколько заканчивается смена?",
+          "pron": "Va skolka zakanchivayetsa smena?",
+          "review": "needs-native-speaker"
+        },
+        "de": {
+          "text": "Wann endet die Schicht?",
+          "pron": "Van endet di shixt?",
+          "review": "needs-native-speaker"
+        },
+        "ko": {
+          "text": "근무는 몇 시에 끝나요?",
+          "pron": "Gunmunun myot sie kunnayo?",
+          "review": "needs-native-speaker"
+        },
+        "zh": {
+          "text": "这个班几点结束？",
+          "pron": "Jege ban ji dyan jyeshu?",
+          "review": "needs-native-speaker"
+        }
+      }
+    },
+    {
+      "id": "driver-documents",
+      "profession": "driver",
+      "category": "documents",
+      "uz": "Mana CMR yuk xati va haydovchilik guvohnomasi.",
+      "audio": null,
+      "tr": {
+        "en": {
+          "text": "Here is the CMR waybill and driving license.",
+          "pron": "Hiyr iz di si-em-ar ueybil end drayving laysens."
+        },
+        "ru": {
+          "text": "Вот накладная CMR и водительское удостоверение.",
+          "pron": "Vot nakladnaya tse-em-er i vaditelskaye udastavereniye.",
+          "review": "needs-native-speaker"
+        },
+        "de": {
+          "text": "Hier sind der CMR-Frachtbrief und mein Führerschein.",
+          "pron": "Hiyr zint der tse-em-er fraxtbrif unt mayn fyurershayn.",
+          "review": "needs-native-speaker"
+        },
+        "ko": {
+          "text": "여기 CMR 운송장과 운전면허증입니다.",
+          "pron": "Yogi si-em-ar unsongjangva unjonmyonhojungimnida.",
+          "review": "needs-native-speaker"
+        },
+        "zh": {
+          "text": "这是CMR运单和驾驶证。",
+          "pron": "Je shi si-em-ar yuyndan xe jyashijeng.",
+          "review": "needs-native-speaker"
+        }
+      }
+    },
+    {
+      "id": "driver-ramp",
+      "profession": "driver",
+      "category": "logistics",
+      "uz": "Yuk tushirish uchun qaysi rampaga turay?",
+      "audio": null,
+      "tr": {
+        "en": {
+          "text": "Which ramp should I park at to unload?",
+          "pron": "Uich remp shud ay park et tu anloud?"
+        },
+        "ru": {
+          "text": "К какой рампе мне встать на разгрузку?",
+          "pron": "K kakoy rampe mne fstat na razgrusku?",
+          "review": "needs-native-speaker"
+        },
+        "de": {
+          "text": "An welcher Rampe soll ich zum Entladen parken?",
+          "pron": "An velxer rampe zol ix tsum entladen parken?",
+          "review": "needs-native-speaker"
+        },
+        "ko": {
+          "text": "하역하려면 몇 번 램프에 주차해야 하나요?",
+          "pron": "Hayokaryomyon myot bon lempe juchaheya hanayo?",
+          "review": "needs-native-speaker"
+        },
+        "zh": {
+          "text": "卸货要停在几号站台？",
+          "pron": "Syexuo yao ting zay ji xao jantay?",
+          "review": "needs-native-speaker"
+        }
+      }
+    },
+    {
+      "id": "driver-brakes",
+      "profession": "driver",
+      "category": "faults",
+      "uz": "Tormoz tizimida nosozlik bor, menga mexanik kerak.",
+      "audio": null,
+      "tr": {
+        "en": {
+          "text": "There is a brake system fault, I need a mechanic.",
+          "pron": "Zer iz e breyk sistem folt, ay nid e mekenik."
+        },
+        "ru": {
+          "text": "Неисправность тормозной системы, нужен механик.",
+          "pron": "Neispravnast tarmaznoy sistemi, nujen mexanik.",
+          "review": "needs-native-speaker"
+        },
+        "de": {
+          "text": "Die Bremsanlage ist defekt, ich brauche einen Mechaniker.",
+          "pron": "Di bremsanlage ist defekt, ix brauxe aynen mexaniker.",
+          "review": "needs-native-speaker"
+        },
+        "ko": {
+          "text": "브레이크에 고장이 있어요. 정비사가 필요해요.",
+          "pron": "Bureykue gojangi issoyo. Jongbisaga piryoheyo.",
+          "review": "needs-native-speaker"
+        },
+        "zh": {
+          "text": "刹车系统有故障，我需要修理工。",
+          "pron": "Shache situng yo gujang, vo syuyao syuligung.",
+          "review": "needs-native-speaker"
+        }
+      }
+    },
+    {
+      "id": "driver-seal",
+      "profession": "driver",
+      "category": "inspection",
+      "uz": "Plomba butun, yuk og'irligi 20 tonna.",
+      "audio": null,
+      "tr": {
+        "en": {
+          "text": "The seal is intact, cargo weight is 20 tons.",
+          "pron": "Di sil iz intekt, kargou ueyt iz tuenti tanz."
+        },
+        "ru": {
+          "text": "Пломба целая, вес груза 20 тонн.",
+          "pron": "Plomba tselaya, ves gruza dvatsat tonn.",
+          "review": "needs-native-speaker"
+        },
+        "de": {
+          "text": "Die Plombe ist unversehrt, das Ladungsgewicht beträgt 20 Tonnen.",
+          "pron": "Di plombe ist unferzert, das ladungsgevixt betrekt tsvantsix tonnen.",
+          "review": "needs-native-speaker"
+        },
+        "ko": {
+          "text": "봉인은 이상 없고, 화물 무게는 20톤입니다.",
+          "pron": "Bongini isang opgo, hvamul mugenun isip tonimnida.",
+          "review": "needs-native-speaker"
+        },
+        "zh": {
+          "text": "铅封完好，货物重二十吨。",
+          "pron": "Chyanfeng vanxao, xuovu jung ershi dun.",
+          "review": "needs-native-speaker"
+        }
+      }
+    },
+    {
+      "id": "builder-tools",
+      "profession": "builder",
+      "category": "tools",
+      "uz": "Menga perforator, bolg'a va ruletka kerak.",
+      "audio": null,
+      "tr": {
+        "en": {
+          "text": "I need a rotary hammer, a hammer, and a measuring tape.",
+          "pron": "Ay nid e routeri hemer, e hemer, end e mejering teyp."
+        },
+        "ru": {
+          "text": "Мне нужны перфоратор, молоток и рулетка.",
+          "pron": "Mne nujni perfarator, malatok i ruletka.",
+          "review": "needs-native-speaker"
+        },
+        "de": {
+          "text": "Ich brauche einen Bohrhammer, einen Hammer und ein Maßband.",
+          "pron": "Ix brauxe aynen borhammer, aynen hammer unt ayn masband.",
+          "review": "needs-native-speaker"
+        },
+        "ko": {
+          "text": "해머 드릴, 망치, 줄자가 필요해요.",
+          "pron": "Hemo duril, mangchi, juljaga piryoheyo.",
+          "review": "needs-native-speaker"
+        },
+        "zh": {
+          "text": "我需要电锤、锤子和卷尺。",
+          "pron": "Vo syuyao dyanchuy, chuydzi xe jyuanchi.",
+          "review": "needs-native-speaker"
+        }
+      }
+    },
+    {
+      "id": "builder-formwork",
+      "profession": "builder",
+      "category": "reporting",
+      "uz": "Qolip beton quyishga tayyor.",
+      "audio": null,
+      "tr": {
+        "en": {
+          "text": "The formwork is ready for pouring concrete.",
+          "pron": "Di formuork iz redi for poring konkrit."
+        },
+        "ru": {
+          "text": "Опалубка готова к заливке бетона.",
+          "pron": "Apalubka gatova k zalifke betona.",
+          "review": "needs-native-speaker"
+        },
+        "de": {
+          "text": "Die Schalung ist bereit zum Betonieren.",
+          "pron": "Di shalung ist berayt tsum betoniren.",
+          "review": "needs-native-speaker"
+        },
+        "ko": {
+          "text": "거푸집은 콘크리트 타설 준비가 됐어요.",
+          "pron": "Gopujibun konkuritu tasol junbiga dvessoyo.",
+          "review": "needs-native-speaker"
+        },
+        "zh": {
+          "text": "模板已经准备好浇筑混凝土了。",
+          "pron": "Muban yijing junbey xao jyaoju xunningtu le.",
+          "review": "needs-native-speaker"
+        }
+      }
+    },
+    {
+      "id": "builder-blueprint",
+      "profession": "builder",
+      "category": "measurements",
+      "uz": "Chizmaga ko'ra, devor balandligi uch metr.",
+      "audio": null,
+      "tr": {
+        "en": {
+          "text": "According to the blueprint, the wall height is three meters.",
+          "pron": "Ekording tu di bluprint, di uol hayt iz sri miterz."
+        },
+        "ru": {
+          "text": "По чертежу высота стены три метра.",
+          "pron": "Pa cherteju visata steni tri metra.",
+          "review": "needs-native-speaker"
+        },
+        "de": {
+          "text": "Laut Bauplan ist die Wand drei Meter hoch.",
+          "pron": "Laut bauplan ist di vant dray meter hox.",
+          "review": "needs-native-speaker"
+        },
+        "ko": {
+          "text": "도면에 따르면 벽 높이는 3미터입니다.",
+          "pron": "Domyone ttarumyon byok nopinun sam mitoimnida.",
+          "review": "needs-native-speaker"
+        },
+        "zh": {
+          "text": "根据图纸，墙高三米。",
+          "pron": "Genju tuji, chyang gao san mi.",
+          "review": "needs-native-speaker"
+        }
+      }
+    },
+    {
+      "id": "nurse-vitals",
+      "profession": "nurse",
+      "category": "procedures",
+      "uz": "Qon bosimingiz va haroratingizni o'lchayman.",
+      "audio": null,
+      "tr": {
+        "en": {
+          "text": "I will measure your blood pressure and temperature.",
+          "pron": "Ay uil mejer yor blad presher end temprecher."
+        },
+        "ru": {
+          "text": "Я измерю вам давление и температуру.",
+          "pron": "Ya izmeryu vam davleniye i temperaturu.",
+          "review": "needs-native-speaker"
+        },
+        "de": {
+          "text": "Ich messe jetzt Ihren Blutdruck und Ihre Temperatur.",
+          "pron": "Ix messe yetst iren blutdruk unt ire temperatur.",
+          "review": "needs-native-speaker"
+        },
+        "ko": {
+          "text": "혈압과 체온을 재겠습니다.",
+          "pron": "Hyorapkva cheonul jegessumnida.",
+          "review": "needs-native-speaker"
+        },
+        "zh": {
+          "text": "我给您量一下血压和体温。",
+          "pron": "Vo gey nin lyang yisya syueya xe tiven.",
+          "review": "needs-native-speaker"
+        }
+      }
+    },
+    {
+      "id": "nurse-pain",
+      "profession": "nurse",
+      "category": "patient-talk",
+      "uz": "Qayeringiz og'riyapti? Biror doriga allergiyangiz bormi?",
+      "audio": null,
+      "tr": {
+        "en": {
+          "text": "Where does it hurt? Are you allergic to any medicine?",
+          "pron": "Uer daz it hert? Ar yu elerjik tu eni medisin?"
+        },
+        "ru": {
+          "text": "Где болит? У вас есть аллергия на лекарства?",
+          "pron": "Gde balit? U vas yest allergiya na lekarstva?",
+          "review": "needs-native-speaker"
+        },
+        "de": {
+          "text": "Wo tut es weh? Sind Sie gegen ein Medikament allergisch?",
+          "pron": "Vo tut es ve? Zint zi gegen ayn medikament alergish?",
+          "review": "needs-native-speaker"
+        },
+        "ko": {
+          "text": "어디가 아프세요? 약 알레르기가 있으세요?",
+          "pron": "Odiga apuseyo? Yak allerugiga issuseyo?",
+          "review": "needs-native-speaker"
+        },
+        "zh": {
+          "text": "哪里疼？您对什么药过敏吗？",
+          "pron": "Nali teng? Nin duy shenme yao guomin ma?",
+          "review": "needs-native-speaker"
+        }
+      }
+    },
+    {
+      "id": "nurse-sleeve",
+      "profession": "nurse",
+      "category": "procedures",
+      "uz": "Iltimos, yengingizni shimaring.",
+      "audio": null,
+      "tr": {
+        "en": {
+          "text": "Please roll up your sleeve.",
+          "pron": "Pliz roul ap yor sliv."
+        },
+        "ru": {
+          "text": "Пожалуйста, закатайте рукав.",
+          "pron": "Pajalusta, zakatayte rukav.",
+          "review": "needs-native-speaker"
+        },
+        "de": {
+          "text": "Bitte krempeln Sie den Ärmel hoch.",
+          "pron": "Bitte krempeln zi den ermel hox.",
+          "review": "needs-native-speaker"
+        },
+        "ko": {
+          "text": "소매를 걷어 주세요.",
+          "pron": "Somerul godo juseyo.",
+          "review": "needs-native-speaker"
+        },
+        "zh": {
+          "text": "请把袖子挽起来。",
+          "pron": "Ching ba syudzi van chilay.",
+          "review": "needs-native-speaker"
+        }
+      }
+    },
+    {
+      "id": "electrician-power-off",
+      "profession": "electrician",
+      "category": "safety",
+      "uz": "Tokni o'chiring, men kabelni ulayapman.",
+      "audio": null,
+      "tr": {
+        "en": {
+          "text": "Turn off the power, I am connecting the cable.",
+          "pron": "Tern of di pauer, ay em konekting di keybl."
+        },
+        "ru": {
+          "text": "Отключите электричество, я подключаю кабель.",
+          "pron": "Atklyuchite elektrichestva, ya patklyuchayu kabel.",
+          "review": "needs-native-speaker"
+        },
+        "de": {
+          "text": "Schalten Sie den Strom ab, ich schließe das Kabel an.",
+          "pron": "Shalten zi den shtrom ap, ix shlise das kabel an.",
+          "review": "needs-native-speaker"
+        },
+        "ko": {
+          "text": "전원을 꺼 주세요. 케이블을 연결하고 있어요.",
+          "pron": "Jonvonul kko juseyo. Keyibulul yongyorhago issoyo.",
+          "review": "needs-native-speaker"
+        },
+        "zh": {
+          "text": "请断电，我在接电缆。",
+          "pron": "Ching duan dyan, vo zay jye dyanlan.",
+          "review": "needs-native-speaker"
+        }
+      }
+    },
+    {
+      "id": "electrician-short",
+      "profession": "electrician",
+      "category": "faults",
+      "uz": "Bu rozetkada qisqa tutashuv bor.",
+      "audio": null,
+      "tr": {
+        "en": {
+          "text": "There is a short circuit in this socket.",
+          "pron": "Zer iz e short serkit in zis sokit."
+        },
+        "ru": {
+          "text": "В этой розетке короткое замыкание.",
+          "pron": "V etoy razetke karotkaye zamikaniye.",
+          "review": "needs-native-speaker"
+        },
+        "de": {
+          "text": "In dieser Steckdose gibt es einen Kurzschluss.",
+          "pron": "In dizer shtekdoze gipt es aynen kurts-shlus.",
+          "review": "needs-native-speaker"
+        },
+        "ko": {
+          "text": "이 콘센트에 합선이 있어요.",
+          "pron": "I konsentue hapsoni issoyo.",
+          "review": "needs-native-speaker"
+        },
+        "zh": {
+          "text": "这个插座短路了。",
+          "pron": "Jege chadzuo duanlu le.",
+          "review": "needs-native-speaker"
+        }
+      }
+    },
+    {
+      "id": "electrician-voltage",
+      "profession": "electrician",
+      "category": "procedures",
+      "uz": "Ishni boshlashdan oldin kuchlanishni tekshiraman.",
+      "audio": null,
+      "tr": {
+        "en": {
+          "text": "I will check the voltage before starting work.",
+          "pron": "Ay uil chek di voultij bifor starting uork."
+        },
+        "ru": {
+          "text": "Перед началом работы я проверю напряжение.",
+          "pron": "Pered nachalam raboti ya praveryu napryajeniye.",
+          "review": "needs-native-speaker"
+        },
+        "de": {
+          "text": "Vor Arbeitsbeginn prüfe ich die Spannung.",
+          "pron": "For arbayts-begin pryufe ix di shpannung.",
+          "review": "needs-native-speaker"
+        },
+        "ko": {
+          "text": "작업 전에 전압을 확인하겠습니다.",
+          "pron": "Jagop jone jonabul hvaginhagessumnida.",
+          "review": "needs-native-speaker"
+        },
+        "zh": {
+          "text": "开工前我先检查电压。",
+          "pron": "Kaygung chyan vo syan jyancha dyanya.",
+          "review": "needs-native-speaker"
+        }
+      }
+    },
+    {
+      "id": "welder-mask",
+      "profession": "welder",
+      "category": "safety",
+      "uz": "Payvandlash niqobini taqing, uchqun sachraydi.",
+      "audio": null,
+      "tr": {
+        "en": {
+          "text": "Put on the welding mask, sparks will fly.",
+          "pron": "Put on di uelding mask, sparks uil flay."
+        },
+        "ru": {
+          "text": "Наденьте сварочную маску, летят искры.",
+          "pron": "Nadente svarachnuyu masku, letyat iskri.",
+          "review": "needs-native-speaker"
+        },
+        "de": {
+          "text": "Setzen Sie die Schweißmaske auf, es fliegen Funken.",
+          "pron": "Zetsen zi di shvays-maske auf, es fligen funken.",
+          "review": "needs-native-speaker"
+        },
+        "ko": {
+          "text": "용접 마스크를 쓰세요. 불꽃이 튀어요.",
+          "pron": "Yongjop masukurul sseseyo. Bulkkochi tvioyo.",
+          "review": "needs-native-speaker"
+        },
+        "zh": {
+          "text": "戴上焊接面罩，有火花。",
+          "pron": "Day shang xanjye myanjao, yo xuoxua.",
+          "review": "needs-native-speaker"
+        }
+      }
+    },
+    {
+      "id": "welder-seam",
+      "profession": "welder",
+      "category": "reporting",
+      "uz": "Payvand chok tayyor, tekshirib ko'ring.",
+      "audio": null,
+      "tr": {
+        "en": {
+          "text": "The weld seam is ready, please check it.",
+          "pron": "Di ueld sim iz redi, pliz chek it."
+        },
+        "ru": {
+          "text": "Сварной шов готов, проверьте, пожалуйста.",
+          "pron": "Svarnoy shov gatov, praverte, pajalusta.",
+          "review": "needs-native-speaker"
+        },
+        "de": {
+          "text": "Die Schweißnaht ist fertig, bitte prüfen Sie sie.",
+          "pron": "Di shvays-nat ist fertix, bitte pryufen zi zi.",
+          "review": "needs-native-speaker"
+        },
+        "ko": {
+          "text": "용접 부위가 다 됐어요. 확인해 주세요.",
+          "pron": "Yongjop buviga da dvessoyo. Hvaginhe juseyo.",
+          "review": "needs-native-speaker"
+        },
+        "zh": {
+          "text": "焊缝焊好了，请检查一下。",
+          "pron": "Xanfeng xan xao le, ching jyancha yisya.",
+          "review": "needs-native-speaker"
+        }
+      }
+    },
+    {
+      "id": "welder-electrode",
+      "profession": "welder",
+      "category": "tools",
+      "uz": "Qaysi elektrod bilan payvandlay?",
+      "audio": null,
+      "tr": {
+        "en": {
+          "text": "Which electrode should I use?",
+          "pron": "Uich ilektroud shud ay yuz?"
+        },
+        "ru": {
+          "text": "Какими электродами варить?",
+          "pron": "Kakimi elektrodami varit?",
+          "review": "needs-native-speaker"
+        },
+        "de": {
+          "text": "Welche Elektrode soll ich benutzen?",
+          "pron": "Velxe elektrode zol ix benutsen?",
+          "review": "needs-native-speaker"
+        },
+        "ko": {
+          "text": "어떤 용접봉을 써야 해요?",
+          "pron": "Otton yongjopbongul ssoya heyo?",
+          "review": "needs-native-speaker"
+        },
+        "zh": {
+          "text": "我应该用哪种焊条？",
+          "pron": "Vo yinggay yung na jung xantyao?",
+          "review": "needs-native-speaker"
+        }
+      }
+    },
+    {
+      "id": "plumber-leak",
+      "profession": "plumber",
+      "category": "faults",
+      "uz": "Suvni yoping, quvur oqyapti.",
+      "audio": null,
+      "tr": {
+        "en": {
+          "text": "Turn off the water, the pipe is leaking.",
+          "pron": "Tern of di uoter, di payp iz liking."
+        },
+        "ru": {
+          "text": "Перекройте воду, труба течёт.",
+          "pron": "Perekroyte vodu, truba techyot.",
+          "review": "needs-native-speaker"
+        },
+        "de": {
+          "text": "Drehen Sie das Wasser ab, das Rohr ist undicht.",
+          "pron": "Dreen zi das vasser ap, das ror ist undixt.",
+          "review": "needs-native-speaker"
+        },
+        "ko": {
+          "text": "물을 잠가 주세요. 파이프가 새요.",
+          "pron": "Murul jamga juseyo. Payipuga seyo.",
+          "review": "needs-native-speaker"
+        },
+        "zh": {
+          "text": "请关水，水管漏水了。",
+          "pron": "Ching guan shuy, shuyguan lou shuy le.",
+          "review": "needs-native-speaker"
+        }
+      }
+    },
+    {
+      "id": "plumber-tools",
+      "profession": "plumber",
+      "category": "tools",
+      "uz": "Menga quvur kaliti va zichlagich lenta kerak.",
+      "audio": null,
+      "tr": {
+        "en": {
+          "text": "I need a pipe wrench and sealing tape.",
+          "pron": "Ay nid e payp rench end siling teyp."
+        },
+        "ru": {
+          "text": "Мне нужен трубный ключ и уплотнительная лента.",
+          "pron": "Mne nujen trubniy klyuch i uplatnitelnaya lenta.",
+          "review": "needs-native-speaker"
+        },
+        "de": {
+          "text": "Ich brauche eine Rohrzange und Dichtband.",
+          "pron": "Ix brauxe ayne ror-tsange unt dixtband.",
+          "review": "needs-native-speaker"
+        },
+        "ko": {
+          "text": "파이프 렌치와 테프론 테이프가 필요해요.",
+          "pron": "Payipu renchiva tepuron teyipuga piryoheyo.",
+          "review": "needs-native-speaker"
+        },
+        "zh": {
+          "text": "我需要管钳和生料带。",
+          "pron": "Vo syuyao guanchyan xe shenglyaoday.",
+          "review": "needs-native-speaker"
+        }
+      }
+    },
+    {
+      "id": "plumber-drain",
+      "profession": "plumber",
+      "category": "faults",
+      "uz": "Kanalizatsiya tiqilib qolgan.",
+      "audio": null,
+      "tr": {
+        "en": {
+          "text": "The drain is blocked.",
+          "pron": "Di dreyn iz blokt."
+        },
+        "ru": {
+          "text": "Канализация засорилась.",
+          "pron": "Kanalizatsiya zasarilas.",
+          "review": "needs-native-speaker"
+        },
+        "de": {
+          "text": "Der Abfluss ist verstopft.",
+          "pron": "Der apflus ist fershtopft.",
+          "review": "needs-native-speaker"
+        },
+        "ko": {
+          "text": "하수구가 막혔어요.",
+          "pron": "Hasuguga makyossoyo.",
+          "review": "needs-native-speaker"
+        },
+        "zh": {
+          "text": "下水道堵了。",
+          "pron": "Syashuydao du le.",
+          "review": "needs-native-speaker"
+        }
+      }
+    },
+    {
+      "id": "cook-order",
+      "profession": "cook",
+      "category": "service",
+      "uz": "Buyurtma tayyor, uchinchi stolga.",
+      "audio": null,
+      "tr": {
+        "en": {
+          "text": "The order is ready, for table three.",
+          "pron": "Di order iz redi, for teybl sri."
+        },
+        "ru": {
+          "text": "Заказ готов, на третий столик.",
+          "pron": "Zakaz gatov, na tretiy stolik.",
+          "review": "needs-native-speaker"
+        },
+        "de": {
+          "text": "Die Bestellung ist fertig, für Tisch drei.",
+          "pron": "Di beshtellung ist fertix, fyur tish dray.",
+          "review": "needs-native-speaker"
+        },
+        "ko": {
+          "text": "주문 나왔습니다, 3번 테이블이요.",
+          "pron": "Jumun navassumnida, sambon teyibuliyo.",
+          "review": "needs-native-speaker"
+        },
+        "zh": {
+          "text": "菜好了，三号桌。",
+          "pron": "Tsay xao le, san xao juo.",
+          "review": "needs-native-speaker"
+        }
+      }
+    },
+    {
+      "id": "cook-fridge",
+      "profession": "cook",
+      "category": "kitchen",
+      "uz": "Go'shtni muzlatgichga qo'ying.",
+      "audio": null,
+      "tr": {
+        "en": {
+          "text": "Put the meat in the refrigerator.",
+          "pron": "Put di mit in di rifrijereyter."
+        },
+        "ru": {
+          "text": "Положите мясо в холодильник.",
+          "pron": "Palajite myasa v xaladilnik.",
+          "review": "needs-native-speaker"
+        },
+        "de": {
+          "text": "Legen Sie das Fleisch in den Kühlschrank.",
+          "pron": "Legen zi das flaysh in den kyulshrank.",
+          "review": "needs-native-speaker"
+        },
+        "ko": {
+          "text": "고기를 냉장고에 넣어 주세요.",
+          "pron": "Gogirul nengjangoe noo juseyo.",
+          "review": "needs-native-speaker"
+        },
+        "zh": {
+          "text": "把肉放进冰箱。",
+          "pron": "Ba jou fang jin bingsyang.",
+          "review": "needs-native-speaker"
+        }
+      }
+    },
+    {
+      "id": "cook-nuts",
+      "profession": "cook",
+      "category": "safety",
+      "uz": "Bu taomda yong'oq bormi?",
+      "audio": null,
+      "tr": {
+        "en": {
+          "text": "Does this dish contain nuts?",
+          "pron": "Daz zis dish konteyn nats?"
+        },
+        "ru": {
+          "text": "В этом блюде есть орехи?",
+          "pron": "V etam blyude yest arexi?",
+          "review": "needs-native-speaker"
+        },
+        "de": {
+          "text": "Enthält dieses Gericht Nüsse?",
+          "pron": "Ent-helt dizes gerixt nyusse?",
+          "review": "needs-native-speaker"
+        },
+        "ko": {
+          "text": "이 요리에 견과류가 들어 있어요?",
+          "pron": "I yorie gyongvaryuga duro issoyo?",
+          "review": "needs-native-speaker"
+        },
+        "zh": {
+          "text": "这道菜有坚果吗？",
+          "pron": "Je dao tsay yo jyanguo ma?",
+          "review": "needs-native-speaker"
+        }
+      }
+    },
+    {
+      "id": "factory-conveyor",
+      "profession": "factory",
+      "category": "faults",
+      "uz": "Konveyer to'xtadi, ustani chaqiring.",
+      "audio": null,
+      "tr": {
+        "en": {
+          "text": "The conveyor has stopped, call the supervisor.",
+          "pron": "Di konveyer hez stopt, kol di supervayzer."
+        },
+        "ru": {
+          "text": "Конвейер остановился, позовите мастера.",
+          "pron": "Kanveyer astanavilsa, pazavite mastera.",
+          "review": "needs-native-speaker"
+        },
+        "de": {
+          "text": "Das Förderband steht still, rufen Sie den Vorarbeiter.",
+          "pron": "Das fyorderband shteyt shtil, rufen zi den forarbayter.",
+          "review": "needs-native-speaker"
+        },
+        "ko": {
+          "text": "컨베이어가 멈췄어요. 반장님을 불러 주세요.",
+          "pron": "Konbeyioga momchvossoyo. Banjangnimul bulo juseyo.",
+          "review": "needs-native-speaker"
+        },
+        "zh": {
+          "text": "传送带停了，请叫组长。",
+          "pron": "Chuansunday ting le, ching jyao dzujang.",
+          "review": "needs-native-speaker"
+        }
+      }
+    },
+    {
+      "id": "factory-machine",
+      "profession": "factory",
+      "category": "shifts",
+      "uz": "Bugun men qaysi stanokda ishlayman?",
+      "audio": null,
+      "tr": {
+        "en": {
+          "text": "Which machine do I work on today?",
+          "pron": "Uich mashin du ay uork on tudey?"
+        },
+        "ru": {
+          "text": "На каком станке я сегодня работаю?",
+          "pron": "Na kakom stanke ya sevodnya rabotayu?",
+          "review": "needs-native-speaker"
+        },
+        "de": {
+          "text": "An welcher Maschine arbeite ich heute?",
+          "pron": "An velxer mashine arbayte ix hoyte?",
+          "review": "needs-native-speaker"
+        },
+        "ko": {
+          "text": "오늘 어느 기계에서 일해요?",
+          "pron": "Onul onu gigyeeso ilheyo?",
+          "review": "needs-native-speaker"
+        },
+        "zh": {
+          "text": "我今天用哪台机器？",
+          "pron": "Vo jintyan yung na tay jichi?",
+          "review": "needs-native-speaker"
+        }
+      }
+    },
+    {
+      "id": "factory-defect",
+      "profession": "factory",
+      "category": "reporting",
+      "uz": "Bu detalda nuqson bor.",
+      "audio": null,
+      "tr": {
+        "en": {
+          "text": "This part is defective.",
+          "pron": "Zis part iz difektiv."
+        },
+        "ru": {
+          "text": "Эта деталь бракованная.",
+          "pron": "Eta detal brakovannaya.",
+          "review": "needs-native-speaker"
+        },
+        "de": {
+          "text": "Dieses Teil ist fehlerhaft.",
+          "pron": "Dizes tayl ist felerhaft.",
+          "review": "needs-native-speaker"
+        },
+        "ko": {
+          "text": "이 부품에 불량이 있어요.",
+          "pron": "I bupume bullyangi issoyo.",
+          "review": "needs-native-speaker"
+        },
+        "zh": {
+          "text": "这个零件有问题。",
+          "pron": "Jege lingjyan yo venti.",
+          "review": "needs-native-speaker"
+        }
+      }
+    },
+    {
+      "id": "farm-row",
+      "profession": "farm",
+      "category": "tasks",
+      "uz": "Bugun qaysi qatorni teraman?",
+      "audio": null,
+      "tr": {
+        "en": {
+          "text": "Which row do I pick today?",
+          "pron": "Uich rou du ay pik tudey?"
+        },
+        "ru": {
+          "text": "Какой ряд мне сегодня собирать?",
+          "pron": "Kakoy ryad mne sevodnya sabirat?",
+          "review": "needs-native-speaker"
+        },
+        "de": {
+          "text": "Welche Reihe soll ich heute pflücken?",
+          "pron": "Velxe raye zol ix hoyte pflyuken?",
+          "review": "needs-native-speaker"
+        },
+        "ko": {
+          "text": "오늘 어느 줄을 따요?",
+          "pron": "Onul onu jurul ttayo?",
+          "review": "needs-native-speaker"
+        },
+        "zh": {
+          "text": "我今天摘哪一行？",
+          "pron": "Vo jintyan jay na yi xang?",
+          "review": "needs-native-speaker"
+        }
+      }
+    },
+    {
+      "id": "farm-box",
+      "profession": "farm",
+      "category": "tasks",
+      "uz": "Quti to'ldi, yangisini qayerdan olaman?",
+      "audio": null,
+      "tr": {
+        "en": {
+          "text": "The box is full, where do I get a new one?",
+          "pron": "Di boks iz ful, uer du ay get e nyu uan?"
+        },
+        "ru": {
+          "text": "Ящик полный, где взять новый?",
+          "pron": "Yashik polniy, gde vzyat noviy?",
+          "review": "needs-native-speaker"
+        },
+        "de": {
+          "text": "Die Kiste ist voll, wo bekomme ich eine neue?",
+          "pron": "Di kiste ist fol, vo bekomme ix ayne noye?",
+          "review": "needs-native-speaker"
+        },
+        "ko": {
+          "text": "상자가 다 찼어요. 새 상자는 어디 있어요?",
+          "pron": "Sangjaga da chassoyo. Se sangjanun odi issoyo?",
+          "review": "needs-native-speaker"
+        },
+        "zh": {
+          "text": "箱子满了，新的在哪里拿？",
+          "pron": "Syangdzi man le, sin de zay nali na?",
+          "review": "needs-native-speaker"
+        }
+      }
+    },
+    {
+      "id": "farm-water",
+      "profession": "farm",
+      "category": "health",
+      "uz": "Issiq, men suv ichib olishim kerak.",
+      "audio": null,
+      "tr": {
+        "en": {
+          "text": "It is hot, I need to drink some water.",
+          "pron": "It iz hot, ay nid tu drink sam uoter."
+        },
+        "ru": {
+          "text": "Жарко, мне нужно попить воды.",
+          "pron": "Jarka, mne nujna papit vadi.",
+          "review": "needs-native-speaker"
+        },
+        "de": {
+          "text": "Es ist heiß, ich muss etwas Wasser trinken.",
+          "pron": "Es ist hays, ix mus etvas vasser trinken.",
+          "review": "needs-native-speaker"
+        },
+        "ko": {
+          "text": "더워서 물을 좀 마셔야 해요.",
+          "pron": "Dovoso murul jom masyoya heyo.",
+          "review": "needs-native-speaker"
+        },
+        "zh": {
+          "text": "太热了，我需要喝点水。",
+          "pron": "Tay je le, vo syuyao xe dyan shuy.",
+          "review": "needs-native-speaker"
+        }
+      }
+    },
+    {
+      "id": "mechanic-noise",
+      "profession": "mechanic",
+      "category": "faults",
+      "uz": "Dvigateldan g'alati ovoz chiqyapti.",
+      "audio": null,
+      "tr": {
+        "en": {
+          "text": "The engine is making a strange noise.",
+          "pron": "Di enjin iz meyking e streynj noyz."
+        },
+        "ru": {
+          "text": "Двигатель странно шумит.",
+          "pron": "Dvigatel stranna shumit.",
+          "review": "needs-native-speaker"
+        },
+        "de": {
+          "text": "Der Motor macht ein seltsames Geräusch.",
+          "pron": "Der motor maxt ayn zeltzames geroysh.",
+          "review": "needs-native-speaker"
+        },
+        "ko": {
+          "text": "엔진에서 이상한 소리가 나요.",
+          "pron": "Enjineso isanghan soriga nayo.",
+          "review": "needs-native-speaker"
+        },
+        "zh": {
+          "text": "发动机有奇怪的声音。",
+          "pron": "Fadungji yo chiguay de shengyin.",
+          "review": "needs-native-speaker"
+        }
+      }
+    },
+    {
+      "id": "mechanic-oil",
+      "profession": "mechanic",
+      "category": "service",
+      "uz": "Moy va filtrni almashtirish kerak.",
+      "audio": null,
+      "tr": {
+        "en": {
+          "text": "The oil and filter need to be changed.",
+          "pron": "Di oyl end filter nid tu bi cheynjd."
+        },
+        "ru": {
+          "text": "Нужно заменить масло и фильтр.",
+          "pron": "Nujna zamenit masla i filtr.",
+          "review": "needs-native-speaker"
+        },
+        "de": {
+          "text": "Öl und Filter müssen gewechselt werden.",
+          "pron": "Yol unt filter myussen gevekselt verden.",
+          "review": "needs-native-speaker"
+        },
+        "ko": {
+          "text": "엔진 오일과 필터를 교체해야 해요.",
+          "pron": "Enjin oilgva pilterul gyocheheya heyo.",
+          "review": "needs-native-speaker"
+        },
+        "zh": {
+          "text": "需要换机油和滤清器。",
+          "pron": "Syuyao xuan jiyou xe lyuchingchi.",
+          "review": "needs-native-speaker"
+        }
+      }
+    },
+    {
+      "id": "mechanic-lift",
+      "profession": "mechanic",
+      "category": "tasks",
+      "uz": "Mashinani ko'targichga qo'ying.",
+      "audio": null,
+      "tr": {
+        "en": {
+          "text": "Put the car on the lift.",
+          "pron": "Put di kar on di lift."
+        },
+        "ru": {
+          "text": "Поставьте машину на подъёмник.",
+          "pron": "Pastavte mashinu na padyomnik.",
+          "review": "needs-native-speaker"
+        },
+        "de": {
+          "text": "Stellen Sie das Auto auf die Hebebühne.",
+          "pron": "Shtellen zi das auto auf di hebebyune.",
+          "review": "needs-native-speaker"
+        },
+        "ko": {
+          "text": "차를 리프트에 올려 주세요.",
+          "pron": "Charul lipute ollyo juseyo.",
+          "review": "needs-native-speaker"
+        },
+        "zh": {
+          "text": "把车开到举升机上。",
+          "pron": "Ba che kay dao jyushengji shang.",
+          "review": "needs-native-speaker"
+        }
+      }
+    },
+    {
+      "id": "teacher-start",
+      "profession": "teacher",
+      "category": "classroom",
+      "uz": "Darsni boshlaymiz, iltimos, joylaringizga o'tiring.",
+      "audio": null,
+      "tr": {
+        "en": {
+          "text": "Let's start the lesson, please take your seats.",
+          "pron": "Lets start di lesn, pliz teyk yor sits."
+        },
+        "ru": {
+          "text": "Начинаем урок, садитесь, пожалуйста.",
+          "pron": "Nachinayem urok, sadites, pajalusta.",
+          "review": "needs-native-speaker"
+        },
+        "de": {
+          "text": "Wir beginnen den Unterricht, bitte setzt euch.",
+          "pron": "Vir beginnen den unterrixt, bitte zetst oyx.",
+          "review": "needs-native-speaker"
+        },
+        "ko": {
+          "text": "수업을 시작하겠습니다. 자리에 앉으세요.",
+          "pron": "Suobul sijakagessumnida. Jarie anjuseyo.",
+          "review": "needs-native-speaker"
+        },
+        "zh": {
+          "text": "我们开始上课，请坐好。",
+          "pron": "Vomen kayshi shangke, ching dzuo xao.",
+          "review": "needs-native-speaker"
+        }
+      }
+    },
+    {
+      "id": "teacher-homework",
+      "profession": "teacher",
+      "category": "classroom",
+      "uz": "Uy vazifasini ertagacha topshiring.",
+      "audio": null,
+      "tr": {
+        "en": {
+          "text": "Hand in your homework by tomorrow.",
+          "pron": "Hend in yor houmuork bay tumorou."
+        },
+        "ru": {
+          "text": "Сдайте домашнее задание до завтра.",
+          "pron": "Zdayte damashneye zadaniye da zaftra.",
+          "review": "needs-native-speaker"
+        },
+        "de": {
+          "text": "Gebt die Hausaufgaben bis morgen ab.",
+          "pron": "Gept di hausaufgaben bis morgen ap.",
+          "review": "needs-native-speaker"
+        },
+        "ko": {
+          "text": "숙제는 내일까지 내세요.",
+          "pron": "Sukjenun neilkkaji neseyo.",
+          "review": "needs-native-speaker"
+        },
+        "zh": {
+          "text": "明天之前交作业。",
+          "pron": "Mingtyan jichyan jyao dzuoye.",
+          "review": "needs-native-speaker"
+        }
+      }
+    },
+    {
+      "id": "teacher-parents",
+      "profession": "teacher",
+      "category": "meetings",
+      "uz": "Ota-onalar majlisi soat nechada?",
+      "audio": null,
+      "tr": {
+        "en": {
+          "text": "What time is the parents' meeting?",
+          "pron": "Uot taym iz di perents miting?"
+        },
+        "ru": {
+          "text": "Во сколько родительское собрание?",
+          "pron": "Va skolka raditelskaye sabraniye?",
+          "review": "needs-native-speaker"
+        },
+        "de": {
+          "text": "Um wie viel Uhr ist der Elternabend?",
+          "pron": "Um vi fil ur ist der elternabent?",
+          "review": "needs-native-speaker"
+        },
+        "ko": {
+          "text": "학부모 회의는 몇 시예요?",
+          "pron": "Hakbumo hvoyinun myot siyeyo?",
+          "review": "needs-native-speaker"
+        },
+        "zh": {
+          "text": "家长会几点开始？",
+          "pron": "Jyajang xuy ji dyan kayshi?",
+          "review": "needs-native-speaker"
+        }
+      }
+    },
+    {
+      "id": "warehouse-pallet",
+      "profession": "warehouse",
+      "category": "tasks",
+      "uz": "Bu palletni qayerga qo'yay?",
+      "audio": null,
+      "tr": {
+        "en": {
+          "text": "Where should I put this pallet?",
+          "pron": "Uer shud ay put zis pelet?"
+        },
+        "ru": {
+          "text": "Куда поставить этот поддон?",
+          "pron": "Kuda pastavit etat paddon?",
+          "review": "needs-native-speaker"
+        },
+        "de": {
+          "text": "Wohin soll ich diese Palette stellen?",
+          "pron": "Vohin zol ix dize palette shtellen?",
+          "review": "needs-native-speaker"
+        },
+        "ko": {
+          "text": "이 팔레트를 어디에 놓을까요?",
+          "pron": "I palleturul odie noulkkayo?",
+          "review": "needs-native-speaker"
+        },
+        "zh": {
+          "text": "这个托盘放在哪里？",
+          "pron": "Jege tuopan fang zay nali?",
+          "review": "needs-native-speaker"
+        }
+      }
+    },
+    {
+      "id": "warehouse-missing",
+      "profession": "warehouse",
+      "category": "reporting",
+      "uz": "Buyurtmada uchta quti yetishmayapti.",
+      "audio": null,
+      "tr": {
+        "en": {
+          "text": "Three boxes are missing from the order.",
+          "pron": "Sri boksiz ar mising from di order."
+        },
+        "ru": {
+          "text": "В заказе не хватает трёх коробок.",
+          "pron": "V zakaze ne xvatayet tryox karobok.",
+          "review": "needs-native-speaker"
+        },
+        "de": {
+          "text": "In der Bestellung fehlen drei Kartons.",
+          "pron": "In der beshtellung felen dray kartons.",
+          "review": "needs-native-speaker"
+        },
+        "ko": {
+          "text": "주문에서 상자 세 개가 빠졌어요.",
+          "pron": "Jumuneso sangja se gega ppajossoyo.",
+          "review": "needs-native-speaker"
+        },
+        "zh": {
+          "text": "订单少了三个箱子。",
+          "pron": "Dingdan shao le san ge syangdzi.",
+          "review": "needs-native-speaker"
+        }
+      }
+    },
+    {
+      "id": "warehouse-forklift",
+      "profession": "warehouse",
+      "category": "safety",
+      "uz": "Yuklagich kelyapti, chetga o'ting!",
+      "audio": null,
+      "tr": {
+        "en": {
+          "text": "Forklift coming, step aside!",
+          "pron": "Forklift kaming, step esayd!"
+        },
+        "ru": {
+          "text": "Едет погрузчик, отойдите в сторону!",
+          "pron": "Yedet pagrushik, atoydite f storanu!",
+          "review": "needs-native-speaker"
+        },
+        "de": {
+          "text": "Gabelstapler kommt, gehen Sie zur Seite!",
+          "pron": "Gabelshtapler komt, geen zi tsur zayte!",
+          "review": "needs-native-speaker"
+        },
+        "ko": {
+          "text": "지게차가 와요, 비켜 주세요!",
+          "pron": "Jigechaga vayo, bikyo juseyo!",
+          "review": "needs-native-speaker"
+        },
+        "zh": {
+          "text": "叉车来了，请让开！",
+          "pron": "Chache lay le, ching jang kay!",
+          "review": "needs-native-speaker"
+        }
+      }
+    }
+  ]
+}
