@@ -23,13 +23,12 @@ Copy `.env.example` to `.env` and set:
 
 | Variable | Meaning |
 |---|---|
-| `VITE_TELEGRAM_BOT_URL` | Your bot link, e.g. `https://t.me/MahoratBot` |
+| `VITE_TELEGRAM_BOT_URL` | Bot link. Default: `https://t.me/mahorat_izohchi_bot` |
 
 Then replace the remaining placeholders (search the project for `[`):
 
 | Placeholder | Where |
 |---|---|
-| `[BOT_USERNAME]` | `src/config.ts` default (or use the env var above) |
 | `[YOUR_DOMAIN]` | `index.html`, `public/robots.txt`, `public/sitemap.xml` |
 | `[PRIVACY_POLICY_URL]` | `src/config.ts` |
 | `[COMPENSATION_RULES_LINK]` | `src/components/Pricing.tsx` (official source for the 50% rule) |

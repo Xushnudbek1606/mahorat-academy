@@ -4,7 +4,7 @@
  * Never put API keys here — everything in src/ ends up in the browser.
  */
 export const TELEGRAM_BOT_URL: string =
-  import.meta.env.VITE_TELEGRAM_BOT_URL || 'https://t.me/[BOT_USERNAME]';
+  import.meta.env.VITE_TELEGRAM_BOT_URL || 'https://t.me/mahorat_izohchi_bot';
 
 /** Builds a bot deep link. `start` may only contain A–Z, a–z, 0–9, _ and - (Telegram rule). */
 export function botLink(start?: string): string {
