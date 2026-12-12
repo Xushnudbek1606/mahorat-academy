@@ -8,8 +8,8 @@ export default function Logo({ dark = false }: { dark?: boolean }) {
     <span className="inline-flex items-center gap-2">
       <span className={dark ? 'grid shrink-0 place-items-center rounded-xl bg-white p-1' : 'shrink-0'}>
         <picture>
-          <source srcSet="/brand/logo-mark.webp" type="image/webp" />
-          <img src="/brand/logo-mark.png" alt="" width={40} height={44} className="block h-11 w-10" decoding="async" />
+          <source srcSet={`${import.meta.env.BASE_URL}brand/logo-mark.webp`} type="image/webp" />
+          <img src={`${import.meta.env.BASE_URL}brand/logo-mark.png`} alt="" width={40} height={44} className="block h-11 w-10" decoding="async" />
         </picture>
       </span>
       <span className={`font-display text-[19px] font-bold uppercase leading-none tracking-wide ${dark ? 'text-white' : 'text-navy'}`}>
