@@ -1,17 +1,48 @@
-import { useRef } from 'react';
-import { Gamepad2, Mic, Footprints, Coins, X } from 'lucide-react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { Gamepad2, Mic, Footprints, Coins, Loader2 } from 'lucide-react';
 import { track } from '../lib/analytics';
 import { useScript } from '../lib/script';
-import TelegramButton from './TelegramButton';
+
+// The whole simulator (and three.js) is downloaded only when the player opens it.
+const SimulatorApp = lazy(() => import('../game/SimulatorApp'));
 
 /**
- * Section 3: entry point to the 3D simulator.
- * Phase 1: the button opens a "coming soon" dialog. In Phase 2 it will
- * lazy-load the game (React.lazy) so the landing page stays light.
+ * Section 3: entry point to the simulator. The button lazy-loads the game in a
+ * full-screen overlay. The phone's Back button closes it (history entry #simulyator).
  */
 export default function SimulatorTeaser() {
   const { t } = useScript();
-  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
+
+  const openSim = useCallback(() => {
+    track('game_teaser_opened');
+    history.pushState({ sim: true }, '', '#simulyator');
+    setOpen(true);
+  }, []);
+  const closeSim = useCallback(() => {
+    if (history.state?.sim) history.back(); // popstate below closes it
+    else setOpen(false);
+  }, []);
+
+  // While open, the page behind the simulator is inert (no focus, hidden from screen readers).
+  useEffect(() => {
+    const root = document.getElementById('root');
+    if (!root) return;
+    root.inert = open;
+    return () => { root.inert = false; };
+  }, [open]);
+
+  useEffect(() => {
+    const onPop = () => setOpen(Boolean(history.state?.sim));
+    window.addEventListener('popstate', onPop);
+    // direct link to /#simulyator opens the simulator
+    if (location.hash === '#simulyator') {
+      history.replaceState({ sim: true }, '', '#simulyator');
+      setOpen(true);
+    }
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
 
   const steps = [
     { icon: Mic, title: 'Ovoz bilan javob bering', text: "Usta sizga gapiradi — siz mikrofon orqali javob berasiz." },
@@ -36,10 +67,7 @@ export default function SimulatorTeaser() {
             <button
               type="button"
               className="btn-gold mt-6 w-full text-lg sm:w-auto sm:px-8"
-              onClick={() => {
-                track('game_teaser_opened');
-                dialogRef.current?.showModal();
-              }}
+              onClick={openSim}
             >
               <Gamepad2 aria-hidden="true" className="size-6" />
               {t("Birinchi smenangizni o'ynab ko'ring")}
@@ -64,31 +92,18 @@ export default function SimulatorTeaser() {
         </div>
       </div>
 
-      <dialog
-        ref={dialogRef}
-        aria-labelledby="sim-dialog-title"
-        className="m-auto w-[calc(100%-2rem)] max-w-md rounded-3xl bg-white p-0 text-ink shadow-2xl"
-        onClick={(e) => { if (e.target === dialogRef.current) dialogRef.current?.close(); }}
-      >
-        <div className="relative p-6">
-          <button
-            type="button"
-            onClick={() => dialogRef.current?.close()}
-            className="absolute right-3 top-3 grid size-12 place-items-center rounded-full hover:bg-bg"
-            aria-label={t('Yopish')}
-          >
-            <X aria-hidden="true" className="size-6" />
-          </button>
-          <span className="grid size-14 place-items-center rounded-2xl bg-gold-soft text-navy">
-            <Gamepad2 aria-hidden="true" className="size-8" />
-          </span>
-          <h3 id="sim-dialog-title" className="mt-4 pr-10 text-2xl font-bold text-navy">{t('Simulyator tez orada ochiladi')}</h3>
-          <p className="mt-2 text-[17px] text-muted">
-            {t("Birinchi smenalar: “Quruvchi — usta bilan ertalab” va “Haydovchi — chegara punkti”. Ochilganda sizga Telegram orqali xabar beramiz.")}
-          </p>
-          <TelegramButton label="Ochilganda xabar bering" source="simulator_dialog" start="notify_simulator" className="mt-5 w-full" />
-        </div>
-      </dialog>
+      {open && createPortal(
+        <Suspense
+          fallback={
+            <div className="fixed inset-0 z-50 grid place-items-center bg-navy text-white" role="status">
+              <span className="flex items-center gap-3 text-lg font-semibold"><Loader2 aria-hidden="true" className="size-7 animate-spin text-gold" /> {t('Yuklanmoqda…')}</span>
+            </div>
+          }
+        >
+          <SimulatorApp onClose={closeSim} />
+        </Suspense>,
+        document.body,
+      )}
     </section>
   );
 }

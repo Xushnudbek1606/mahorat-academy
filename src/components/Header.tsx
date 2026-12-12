@@ -5,7 +5,9 @@ import { useScript } from '../lib/script';
 
 const NAV = [
   { href: '#demo', label: 'Iboralar' },
+  { href: '#izohchi', label: 'Izohchi' },
   { href: '#program', label: 'Dastur' },
+  { href: '#daraja', label: 'Test' },
   { href: '#pricing', label: 'Narxlar' },
   { href: '#faq', label: 'Savollar' },
 ];
@@ -18,7 +20,7 @@ export default function Header() {
         <a href="#top" aria-label="Mahorat Academy — bosh sahifa" className="shrink-0">
           <Logo />
         </a>
-        <nav aria-label={t('Asosiy menyu')} className="hidden lg:block">
+        <nav aria-label={t('Asosiy menyu')} className="hidden xl:block">
           <ul className="flex gap-1">
             {NAV.map((n) => (
               <li key={n.href}>

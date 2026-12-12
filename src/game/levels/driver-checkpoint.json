@@ -1,0 +1,258 @@
+{
+  "id": "driver-checkpoint",
+  "code": "B",
+  "profession": "driver",
+  "scene": "checkpoint",
+  "access": "premium",
+  "title": "Chegara punkti",
+  "subtitle": "Yuk mashinasi bilan chegaradan o'tasiz. Inspektor savol beradi.",
+  "languages": [
+    "en"
+  ],
+  "player": {
+    "start": [
+      -2.6,
+      6
+    ],
+    "pos2d": [
+      30,
+      86
+    ]
+  },
+  "truck": {
+    "start": [
+      0,
+      6.5
+    ],
+    "pos2d": [
+      50,
+      86
+    ]
+  },
+  "bounds": {
+    "minX": -11,
+    "maxX": 11,
+    "minZ": -16,
+    "maxZ": 9
+  },
+  "barrier": {
+    "id": "barrier",
+    "z": 0
+  },
+  "npcs": [
+    {
+      "id": "inspector",
+      "name": {
+        "uz": "Inspektor",
+        "en": "Inspector"
+      },
+      "position": [
+        -3,
+        2
+      ],
+      "pos2d": [
+        22,
+        52
+      ],
+      "color": "#2F6BDB",
+      "hat": "cap"
+    }
+  ],
+  "objects": [
+    {
+      "id": "documents",
+      "kind": "documents",
+      "label": {
+        "uz": "hujjatlar",
+        "en": "documents"
+      },
+      "position": [
+        -1.6,
+        6.8
+      ],
+      "pos2d": [
+        40,
+        74
+      ]
+    }
+  ],
+  "zones": [
+    {
+      "id": "ramp1",
+      "label": "1",
+      "position": [
+        -8,
+        -12.5
+      ],
+      "size": [
+        3,
+        4
+      ],
+      "pos2d": [
+        10,
+        14
+      ]
+    },
+    {
+      "id": "ramp2",
+      "label": "2",
+      "position": [
+        -4,
+        -12.5
+      ],
+      "size": [
+        3,
+        4
+      ],
+      "pos2d": [
+        30,
+        14
+      ]
+    },
+    {
+      "id": "ramp3",
+      "label": "3",
+      "position": [
+        0,
+        -12.5
+      ],
+      "size": [
+        3,
+        4
+      ],
+      "pos2d": [
+        50,
+        14
+      ]
+    },
+    {
+      "id": "ramp4",
+      "label": "4",
+      "position": [
+        4,
+        -12.5
+      ],
+      "size": [
+        3,
+        4
+      ],
+      "pos2d": [
+        70,
+        14
+      ]
+    },
+    {
+      "id": "ramp5",
+      "label": "5",
+      "position": [
+        8,
+        -12.5
+      ],
+      "size": [
+        3,
+        4
+      ],
+      "pos2d": [
+        90,
+        14
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "documents-say",
+      "type": "voice",
+      "npc": "inspector",
+      "say": {
+        "en": "Hello! Show me your documents."
+      },
+      "sayUz": "Salom! Hujjatlaringizni ko'rsating.",
+      "task": "CMR yuk xati va haydovchilik guvohnomasini bering deb ayting.",
+      "answerUz": "Mana CMR yuk xati va haydovchilik guvohnomasi.",
+      "tip": "\"Waybill\" — yuk xati, \"driving license\" — haydovchilik guvohnomasi. \"Here is...\" — \"Mana...\".",
+      "reward": 100,
+      "answer": {
+        "en": {
+          "expected": "Here is the CMR waybill and driving license.",
+          "pron": "Hiyr iz di si-em-ar ueybil end drayving laysens.",
+          "accepted": [
+            "Here is the CMR and my driving license.",
+            "Here is my CMR waybill and driving licence."
+          ],
+          "keywords": [
+            "here",
+            "cmr|waybill|way bill",
+            "driving|driver",
+            "license|licence"
+          ],
+          "distractors": [
+            "Where is the ramp?",
+            "The engine is making a strange noise."
+          ]
+        }
+      }
+    },
+    {
+      "id": "documents-give",
+      "type": "action",
+      "npc": "inspector",
+      "task": "Hujjatlarni mashinadan oling va inspektorga bering.",
+      "tip": "Hujjatlar (documents) yuk mashinasi eshigi yonida. Ularni olib, inspektorga bering.",
+      "target": "documents",
+      "effect": "hold",
+      "deliverTo": "inspector",
+      "deliverTask": "Hujjatlarni inspektorga bering.",
+      "reply": {
+        "en": "Thank you."
+      },
+      "reward": 50
+    },
+    {
+      "id": "seal",
+      "type": "voice",
+      "npc": "inspector",
+      "say": {
+        "en": "Is the seal intact? What is the cargo weight?"
+      },
+      "sayUz": "Plomba butunmi? Yukning og'irligi qancha?",
+      "task": "Plomba butun, yuk og'irligi 20 tonna ekanini ayting.",
+      "answerUz": "Plomba butun, yuk og'irligi 20 tonna.",
+      "tip": "\"Seal\" — plomba, \"intact\" — butun, \"twenty tons\" — 20 tonna.",
+      "reward": 100,
+      "answer": {
+        "en": {
+          "expected": "The seal is intact, cargo weight is 20 tons.",
+          "pron": "Di sil iz intekt, kargou ueyt iz tuenti tanz.",
+          "accepted": [
+            "The seal is intact and the cargo weight is 20 tons.",
+            "Seal is intact, the cargo is 20 tons."
+          ],
+          "keywords": [
+            "seal|sealed",
+            "intact|ok|fine",
+            "20",
+            "tons|tonnes|ton"
+          ],
+          "distractors": [
+            "The seal is broken.",
+            "I need a mechanic."
+          ]
+        }
+      }
+    },
+    {
+      "id": "ramp",
+      "type": "drive",
+      "npc": "inspector",
+      "say": {
+        "en": "OK. Drive to ramp 4."
+      },
+      "sayUz": "Yaxshi. 4-rampaga boring.",
+      "task": "Shlagbaum ochildi. Mashinani to'g'ri rampaga olib boring.",
+      "tip": "\"Ramp four\" — 4-rampa. Raqamlarga qarang: one, two, three, FOUR, five.",
+      "target": "ramp4",
+      "opens": "barrier",
+      "reward": 100
+    }
+  ]
+}

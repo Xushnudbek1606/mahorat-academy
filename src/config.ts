@@ -19,3 +19,10 @@ export const CONTACT = {
   telegramHref: 'https://t.me/mustafoyevalisher',
   privacyUrl: '[PRIVACY_POLICY_URL]',
 };
+
+/**
+ * Premium simulator levels. Payments arrive in Phase 3, so for now every level
+ * is playable and premium ones only show a "Premium" badge. Set to true once
+ * paid access is checked (then premium levels show the "choose a plan" dialog).
+ */
+export const PREMIUM_LOCK_ENABLED = false;

@@ -1,0 +1,222 @@
+{
+  "id": "builder-morning",
+  "code": "A",
+  "profession": "builder",
+  "scene": "construction",
+  "access": "free",
+  "title": "Usta bilan ertalab",
+  "subtitle": "Qurilish maydoni. Usta sizga vazifa beradi.",
+  "languages": [
+    "en"
+  ],
+  "player": {
+    "start": [
+      0,
+      5
+    ],
+    "pos2d": [
+      50,
+      88
+    ]
+  },
+  "bounds": {
+    "minX": -8,
+    "maxX": 8,
+    "minZ": -6,
+    "maxZ": 7
+  },
+  "npcs": [
+    {
+      "id": "foreman",
+      "name": {
+        "uz": "Usta",
+        "en": "Foreman"
+      },
+      "position": [
+        0,
+        -1
+      ],
+      "pos2d": [
+        50,
+        40
+      ],
+      "color": "#F28C28",
+      "hat": "helmet"
+    }
+  ],
+  "objects": [
+    {
+      "id": "helmet",
+      "kind": "helmet",
+      "label": {
+        "uz": "kaska",
+        "en": "helmet"
+      },
+      "position": [
+        -5,
+        2
+      ],
+      "pos2d": [
+        12,
+        64
+      ]
+    },
+    {
+      "id": "hammer",
+      "kind": "hammer",
+      "label": {
+        "uz": "bolg'a",
+        "en": "hammer"
+      },
+      "position": [
+        3.5,
+        1.5
+      ],
+      "pos2d": [
+        57,
+        64
+      ]
+    },
+    {
+      "id": "drill",
+      "kind": "drill",
+      "label": {
+        "uz": "drel",
+        "en": "drill"
+      },
+      "position": [
+        5,
+        1.5
+      ],
+      "pos2d": [
+        73,
+        64
+      ]
+    },
+    {
+      "id": "tape",
+      "kind": "tape",
+      "label": {
+        "uz": "ruletka",
+        "en": "measuring tape"
+      },
+      "position": [
+        6.5,
+        1.5
+      ],
+      "pos2d": [
+        89,
+        64
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "helmet",
+      "type": "action",
+      "npc": "foreman",
+      "say": {
+        "en": "Good morning! Put on your helmet."
+      },
+      "sayUz": "Xayrli tong! Kaskangizni kiying.",
+      "task": "Kaskani toping va kiying.",
+      "tip": "\"Helmet\" — kaska. U chap tomondagi skameykada turibdi.",
+      "target": "helmet",
+      "effect": "wear",
+      "reply": {
+        "en": "Good. Safety first."
+      },
+      "reward": 50
+    },
+    {
+      "id": "hammer",
+      "type": "action",
+      "npc": "foreman",
+      "say": {
+        "en": "Bring me the hammer."
+      },
+      "sayUz": "Menga bolg'ani olib keling.",
+      "task": "Asboblar orasidan kerakligini oling.",
+      "tip": "\"Hammer\" — bolg'a. \"Drill\" — drel, \"measuring tape\" — ruletka.",
+      "target": "hammer",
+      "effect": "hold",
+      "deliverTo": "foreman",
+      "deliverTask": "Endi uni ustaga olib boring.",
+      "reply": {
+        "en": "Thank you."
+      },
+      "reward": 50
+    },
+    {
+      "id": "formwork",
+      "type": "voice",
+      "npc": "foreman",
+      "say": {
+        "en": "Is the formwork ready?"
+      },
+      "sayUz": "Qolip tayyormi?",
+      "task": "Qolip beton quyishga tayyor ekanini ayting.",
+      "answerUz": "Qolip beton quyishga tayyor.",
+      "tip": "\"Formwork\" — qolip, \"pouring concrete\" — beton quyish. Sekin takrorlang.",
+      "reply": {
+        "en": "Great. Let's start pouring."
+      },
+      "reward": 100,
+      "answer": {
+        "en": {
+          "expected": "The formwork is ready for pouring concrete.",
+          "pron": "Di formuork iz redi for poring konkrit.",
+          "accepted": [
+            "Yes, the formwork is ready for pouring concrete.",
+            "The formwork is ready for the concrete."
+          ],
+          "keywords": [
+            "formwork|form work|framework",
+            "ready",
+            "pouring|pour|concrete"
+          ],
+          "distractors": [
+            "The formwork is broken.",
+            "I need a measuring tape."
+          ]
+        }
+      }
+    },
+    {
+      "id": "need",
+      "type": "voice",
+      "npc": "foreman",
+      "say": {
+        "en": "What do you need?"
+      },
+      "sayUz": "Sizga nima kerak?",
+      "task": "Perforator va ruletka kerakligini ayting.",
+      "answerUz": "Menga perforator va ruletka kerak.",
+      "tip": "\"Rotary hammer\" — perforator, \"measuring tape\" — ruletka. \"I need...\" — \"Menga ... kerak\".",
+      "reply": {
+        "en": "OK, take them from the rack."
+      },
+      "reward": 100,
+      "answer": {
+        "en": {
+          "expected": "I need a rotary hammer and a measuring tape.",
+          "pron": "Ay nid e routeri hemer end e mejering teyp.",
+          "accepted": [
+            "I need a rotary hammer and measuring tape.",
+            "A rotary hammer and a measuring tape, please."
+          ],
+          "keywords": [
+            "need|please",
+            "rotary",
+            "hammer",
+            "measuring|tape"
+          ],
+          "distractors": [
+            "I need a break.",
+            "The seal is intact."
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "_note": "Language-neutral: questions point at phrases in phrases.json, so the quiz works for every language. kind: read = show the foreign phrase, choose the Uzbek meaning; listen = only audio; say = show Uzbek, choose the foreign phrase.",
+  "questions": [
+    { "kind": "read",   "phrase": "all-slowly",      "distractors": ["all-shift-end", "all-danger", "all-ambulance"] },
+    { "kind": "listen", "phrase": "all-danger",      "distractors": ["all-ppe", "all-shift-end", "all-slowly"] },
+    { "kind": "say",    "phrase": "all-ppe",         "distractors": ["all-danger", "all-ambulance", "all-shift-end"] },
+    { "kind": "listen", "phrase": "all-ambulance",   "distractors": ["all-ppe", "all-slowly", "all-danger"] },
+    { "kind": "read",   "phrase": "factory-defect",  "distractors": ["plumber-drain", "cook-nuts", "farm-water"] }
+  ],
+  "levels": [
+    { "id": "start", "min": 0, "title": "Boshlang'ich", "text": "Asoslardan boshlash kerak. 1-oy aynan siz uchun: salomlashish, raqamlar, kundalik vaziyatlar." },
+    { "id": "basic", "min": 2, "title": "Asosiy", "text": "Ba'zi iboralarni tushunasiz. 1-oyni tezroq o'tib, kasbiy iboralarga (2-oy) e'tibor bering." },
+    { "id": "good",  "min": 4, "title": "Yaxshi", "text": "Yaxshi natija! Kasbingizdagi iboralar, hujjatlar va suhbatga (2–3-oy) e'tibor qarating." }
+  ]
+}

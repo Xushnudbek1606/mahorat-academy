@@ -3,7 +3,9 @@ import Header from './components/Header';
 import Hero from './components/Hero';
 import PhraseDemo from './components/PhraseDemo';
 import SimulatorTeaser from './components/SimulatorTeaser';
+import IzohchiChat from './components/IzohchiChat';
 import Program from './components/Program';
+import LevelQuiz from './components/LevelQuiz';
 import Pricing from './components/Pricing';
 import Faq from './components/Faq';
 import Footer from './components/Footer';
@@ -11,10 +13,9 @@ import { track } from './lib/analytics';
 import { useScript } from './lib/script';
 
 /**
- * Phase 1 landing page.
+ * Landing page (phases 1–2).
  * Testimonials are intentionally NOT rendered: we only show real reviews,
- * and there are none yet. Phase 2/3 sections (Izohchi chat, level quiz, B2B,
- * certificate check) will be inserted between the sections below.
+ * and there are none yet. Phase 3 sections (B2B, certificate check) go below.
  */
 export default function App() {
   const { t } = useScript();
@@ -37,7 +38,9 @@ export default function App() {
         <Hero selected={profession} onSelect={chooseFromHero} />
         <PhraseDemo profession={profession} onProfession={setProfession} />
         <SimulatorTeaser />
+        <IzohchiChat profession={profession} />
         <Program />
+        <LevelQuiz profession={profession} />
         <Pricing />
         <Faq />
       </main>

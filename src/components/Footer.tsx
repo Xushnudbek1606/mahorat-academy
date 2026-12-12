@@ -9,7 +9,9 @@ export default function Footer() {
   const links = [
     { href: '#demo', label: 'Iboralar' },
     { href: '#simulator', label: 'Simulyator' },
+    { href: '#izohchi', label: 'Izohchi AI' },
     { href: '#program', label: 'Dastur' },
+    { href: '#daraja', label: 'Darajani aniqlash' },
     { href: '#pricing', label: 'Narxlar' },
     { href: '#faq', label: 'Savollar' },
   ];

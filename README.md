@@ -2,20 +2,27 @@
 
 "Xorijda ishlash uchun kasbiy til — 3 oyda." Website for a 3-month work-language course for Uzbek workers going abroad.
 
-**Status: Phase 1** — landing page (hero, phrase demo with audio, simulator teaser, 12-week programme, pricing with calculator, FAQ, footer), Latin/Cyrillic toggle, Telegram CTAs.
+**Status: Phase 2** — landing page (hero, phrase demo with audio, 12-week programme, pricing with calculator, FAQ), Latin/Cyrillic toggle, Telegram CTAs, plus:
+- **Work simulator** (3D with React Three Fiber, and a Lite 2D mode): Level A "Builder — morning with the foreman" (free), Level B "Driver — border checkpoint" (Premium).
+- **Izohchi chat trial**: 3 free questions a day, then the Telegram bot. AI on the backend, or mock mode without a key.
+- **"Find your level" quiz**: 5 questions → approximate level → phone number with consent → Telegram.
 
 ## Run it
 
-Needs Node.js 18+.
+Needs Node.js 22.18+ (the backend runs TypeScript directly and uses the built-in `node:sqlite`).
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173
+npm run dev:api    # backend on http://localhost:8787 (run in a second terminal)
+npm run dev        # site on http://localhost:5173 (/api is forwarded to 8787)
+npm test           # answer-checking tests
 npm run build      # type-check + production build into dist/
-npm run preview    # serve dist/ locally
+npm start          # production: serves dist/ + /api on one port (PORT, default 8787)
 ```
 
-`dist/` is a static site: deploy it to Vercel, Netlify, Cloudflare Pages or any web server.
+**Deploy options**
+- **With the backend (recommended):** run `npm run build && npm start` on a VPS (behind nginx, set `TRUST_PROXY=1`). One process serves the site and the API.
+- **Static only** (Vercel/Netlify): `dist/` works on its own. Izohchi then answers from the ready phrase list in the browser, and the quiz form shows an error and offers to send the result straight to the Telegram bot. To use a backend on another domain, set `VITE_API_BASE=https://api.example.com` at build time (and allow CORS there).
 
 ### Configuration
 
@@ -33,7 +40,38 @@ Then replace the remaining placeholders (search the project for `[`):
 | `[PRIVACY_POLICY_URL]` | `src/config.ts` |
 | `[COMPENSATION_RULES_LINK]` | `src/components/Pricing.tsx` (official source for the 50% rule) |
 
-**Never put API keys in `src/` or `VITE_*` variables** — they are shipped to the browser. The Izohchi AI key (Phase 2) will live only on the backend.
+**Never put API keys in `src/` or `VITE_*` variables** — they are shipped to the browser. The Izohchi AI key lives only on the backend.
+
+### Backend (server/)
+
+| Variable | Meaning |
+|---|---|
+| `ANTHROPIC_API_KEY` | Claude API key. **Empty = mock mode** (ready phrases only, no cost). |
+| `IZOHCHI_MODEL` | Default `claude-opus-5-5` (best quality, $4 / $20 per million tokens in/out; one question is roughly 1–2 thousand tokens, ≈ $0.01–0.03). For a much cheaper option set `claude-haiku-5-5` ($0.10 / $0.50). |
+| `IZOHCHI_MOCK` | `1` = force mock mode even with a key. |
+| `FREE_QUESTIONS_PER_DAY` | Per device (anonymous browser id), default 3. |
+| `IP_QUESTIONS_PER_DAY` | Per IP, default 300 — protects the API bill. It is high because many workers share one Wi-Fi/mobile IP. |
+| `TRUST_PROXY` | `1` behind nginx/Cloudflare (read the client IP from X-Forwarded-For). |
+| `PORT`, `DATABASE_FILE` | Default `8787`, `server/data/mahorat.db`. |
+| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_LEADS_CHAT_ID` | Optional: send each new quiz lead to a Telegram chat. |
+
+Endpoints: `GET /api/health`, `POST /api/izohchi`, `POST /api/leads` (rejected without `consent: true`). Leads (phone numbers) are stored in SQLite under `server/data/` — this folder is git-ignored; back it up and keep it private.
+
+The per-device limit can be bypassed by clearing the browser; the per-IP limit is the real cost guard. The bot is where unlimited questions live.
+
+### Telegram bot start parameters
+
+The site opens `https://t.me/mahorat_izohchi_bot?start=…`. The bot should handle:
+
+| Parameter | From |
+|---|---|
+| `site_<place>` | general buttons |
+| `demo_<profession>_<lang>` | phrase demo |
+| `shift_<level>_<lang>` | simulator end screen ("send phrases") |
+| `izohchi_<lang>` | chat after the 3 free questions |
+| `quiz_<lang>_<start\|basic\|good>` | quiz result |
+| `premium_<level>` | locked Premium level |
+| `notify_simulator` | "notify me" buttons |
 
 ## Project structure
 
@@ -107,8 +145,15 @@ The demo shows the first 3 phrases of the chosen profession (in file order), the
 3. Add `"tr": { "text": …, "pron": … }` to phrases. Phrases without that language are skipped automatically.
 4. If the script is not Latin/Cyrillic/Korean/Chinese, add a `:lang(xx)` font rule in `src/index.css`.
 
-### Levels (Phase 2)
-Simulator levels will live in `src/content/levels/*.json` (steps, NPC lines, accepted answers, keywords). The format will be documented here when Phase 2 lands.
+### A new simulator level
+Levels are JSON files in `src/game/levels/` (format: `src/game/types.ts`). Copy `builder-morning.json` and edit:
+- `npcs`, `objects` (3D `position` [x, z] and 2D `pos2d` in % of the screen), `bounds`.
+- `steps`: `voice` (NPC says `say`, player answers; `answer.<lang>` has `expected`, `pron`, `keywords` — each item is `word|synonym`, 70% must match — and 2 wrong `distractors` for the hint cards), `action` (pick up an object; `effect: wear|hold`, optional `deliverTo` an NPC) or `drive` (drive to a zone).
+- Register it in `src/game/levels/index.ts`. Add test answers to `src/game/matcher.test.ts` and run `npm test`.
+- `access: "premium"` locks a level once `PREMIUM_LOCK_ENABLED` in `src/config.ts` is `true` (it is `false` until payments exist).
+
+### The quiz
+`src/content/quiz.json` points at phrase ids, so it works in every language. `read` = see the phrase, `listen` = audio only, `say` = see Uzbek, pick the foreign phrase.
 
 ## Audio notes
 
@@ -118,7 +163,7 @@ Simulator levels will live in `src/content/levels/*.json` (steps, NPC lines, acc
 
 ## Analytics
 
-`track()` in `src/lib/analytics.ts` pushes events to `window.dataLayer`. Add Google Tag Manager (or another tool) in `index.html` to collect them. Current events: `profession_selected`, `language_selected`, `phrase_played`, `telegram_cta_clicked`, `game_teaser_opened`, `script_changed`.
+`track()` in `src/lib/analytics.ts` pushes events to `window.dataLayer`. Add Google Tag Manager (or another tool) in `index.html` to collect them. Current events: `profession_selected`, `language_selected`, `phrase_played`, `telegram_cta_clicked`, `game_teaser_opened`, `game_started`, `game_finished`, `chat_question`, `quiz_started`, `quiz_finished`, `form_submitted`, `script_changed`.
 
 ## Honesty rules
 
@@ -126,13 +171,13 @@ Simulator levels will live in `src/content/levels/*.json` (steps, NPC lines, acc
 - Non-English translations are marked for native-speaker review.
 - The compensation calculator is shown as conditional, with a note to check the current official rules.
 
-## Quality checks (Phase 1)
+## Quality checks
 
 Lighthouse (mobile, local production build): Performance 99, Accessibility 100, Best Practices 100. SEO is 83 only because `[YOUR_DOMAIN]` placeholders make the canonical and robots.txt invalid; it goes up once you fill them in.
 
 ## Roadmap
 
-- **Phase 2:** 3D simulator (Level A builder, Level B driver) + Lite 2D mode, Izohchi chat trial with backend proxy (mock mode), level quiz.
+- **Phase 2 (done):** 3D simulator (Level A builder, Level B driver) + Lite 2D mode, Izohchi chat trial with backend proxy (mock mode), level quiz.
 - **Phase 3:** B2B section and form, certificate check, PWA offline, leaderboard, payments.
 
 Logo files are in `public/brand/` (`logo-full.png` = full logo, `logo-mark.*` = emblem only, used in the header and footer). The favicon and `apple-touch-icon.png` are the emblem on a white square.
