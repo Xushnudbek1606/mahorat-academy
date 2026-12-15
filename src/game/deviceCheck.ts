@@ -18,7 +18,7 @@ export function looksSlow(): boolean {
   return false;
 }
 
-export type ModeReason = 'auto-3d' | 'no-webgl' | 'slow-device' | 'low-fps' | 'user';
+export type ModeReason = 'auto-3d' | 'no-webgl' | 'slow-device' | 'low-fps' | 'user' | '3d-failed';
 
 export function initialMode(): { mode: '3d' | '2d'; reason: ModeReason } {
   try {

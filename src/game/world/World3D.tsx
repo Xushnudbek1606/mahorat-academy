@@ -23,6 +23,12 @@ export default function World3D(props: WorldProps) {
       gl={{ antialias: true, powerPreference: 'high-performance' }}
       camera={{ fov: 50, position: [0, 10, 14], near: 0.1, far: 120 }}
       style={{ touchAction: 'none' }}
+      onCreated={({ gl }) => {
+        gl.domElement.addEventListener('webglcontextlost', (e) => {
+          e.preventDefault();
+          props.onFail?.();
+        });
+      }}
     >
       <Suspense fallback={null}>
         <Scene {...props} />
@@ -135,16 +141,16 @@ function Player({ level, state, input, pos, movingRef, target, nearRef, onNear, 
     const s = stateRef.current;
     const driving = s.mode === 'drive';
 
-    // --- FPS watchdog: after 3 s warm-up, two slow 2-second windows → suggest 2D
+    // --- FPS watchdog: after 3 s warm-up, three slow 2-second windows → suggest 2D
     const f = fps.current;
     f.frames++;
     f.time += rawDt;
     if (f.time >= 2) {
       const value = f.frames / f.time;
       if (f.warm < 1) f.warm++;
-      else if (value < 22) f.low++;
+      else if (value < 15) f.low++;
       else f.low = 0;
-      if (f.low >= 2 && !f.reported) {
+      if (f.low >= 3 && !f.reported) {
         f.reported = true;
         onLowFps?.();
       }

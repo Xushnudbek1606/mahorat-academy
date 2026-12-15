@@ -8,7 +8,7 @@ import { levels } from './levels';
 import type { Level } from './types';
 import GameScreen from './GameScreen';
 import { getProgress } from './progress';
-import { initialMode, saveMode, type ModeReason } from './deviceCheck';
+import { hasWebGL, initialMode, saveMode, type ModeReason } from './deviceCheck';
 import { languages, professions, type LangCode } from '../lib/content';
 import { PREMIUM_LOCK_ENABLED } from '../config';
 import { track } from '../lib/analytics';
@@ -41,9 +41,17 @@ export default function SimulatorApp({ onClose }: { onClose: () => void }) {
   const lang = languages.find((l) => l.code === langCode)!;
 
   const setMode = (m: '3d' | '2d', why: ModeReason) => {
+    if (m === '3d' && !hasWebGL()) {
+      setNotice("Bu brauzerda 3D ishlamaydi (WebGL o'chirilgan yoki qo'llanmaydi). Chrome brauzerida oching yoki 2D rejimda davom eting.");
+      return;
+    }
     setModeState({ mode: m, reason: why });
     if (why === 'user') saveMode(m);
     if (why === 'low-fps') setNotice("Telefoningiz 3D uchun sekin ishlayapti, shuning uchun 2D rejimga o'tdik. Smena davom etadi.");
+    if (why === '3d-failed') {
+      saveMode('2d');
+      setNotice("3D bu qurilmada ishga tushmadi, shuning uchun 2D rejimga o'tdik. Smena davom etadi.");
+    }
   };
 
   const start = (level: Level) => {
@@ -61,6 +69,7 @@ export default function SimulatorApp({ onClose }: { onClose: () => void }) {
     'no-webgl': "Brauzeringiz 3D ni qo'llamaydi, shuning uchun yengil 2D rejim yoqildi.",
     'slow-device': "Telefoningiz uchun yengil 2D rejim tanlandi. Xohlasangiz, o'yinda 3D ga o'tishingiz mumkin.",
     'low-fps': null,
+    '3d-failed': "Oldingi safar 3D ishga tushmadi, shuning uchun yengil 2D rejim yoqildi.",
   };
 
   return (
@@ -132,7 +141,27 @@ export default function SimulatorApp({ onClose }: { onClose: () => void }) {
               </div>
             </fieldset>
 
-            {modeNote[reason] && <p className="rounded-2xl bg-gold-soft p-3 text-[15px] text-navy">{t(modeNote[reason]!)}</p>}
+            <fieldset>
+              <legend className="mb-2 font-bold text-navy">{t("Ko'rinish")}</legend>
+              <div className="grid grid-cols-2 gap-2">
+                {(['3d', '2d'] as const).map((m) => (
+                  <button
+                    key={m}
+                    type="button"
+                    aria-pressed={mode === m}
+                    onClick={() => setMode(m, 'user')}
+                    className={`min-h-12 rounded-2xl border-2 px-3 text-[16px] font-semibold ${mode === m ? 'border-navy bg-navy text-white' : 'border-line bg-white text-navy hover:border-blue'}`}
+                  >
+                    {m === '3d' ? '3D' : t('Yengil 2D')}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+
+            {notice && !playing && (
+              <p role="status" className="rounded-2xl bg-gold-soft p-3 text-[15px] text-navy">{t(notice)}</p>
+            )}
+            {!notice && modeNote[reason] && <p className="rounded-2xl bg-gold-soft p-3 text-[15px] text-navy">{t(modeNote[reason]!)}</p>}
 
             <ul className="flex flex-col gap-3">
               {levels.map((lv) => {
@@ -172,7 +201,7 @@ export default function SimulatorApp({ onClose }: { onClose: () => void }) {
             </ul>
 
             <p className="text-[15px] text-muted">
-              {t(mode === '3d' ? "Rejim: 3D. Telefoningiz qiynalsa, o'yin ichida 2D tugmasini bosing." : "Rejim: yengil 2D. O'yin ichida 3D ga o'tish mumkin.")}
+              {t("Telefoningiz 3D da qiynalsa, yengil 2D ni tanlang — vazifalar bir xil.")}
             </p>
           </div>
         </div>

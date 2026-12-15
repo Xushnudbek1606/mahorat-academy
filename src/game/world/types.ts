@@ -34,4 +34,6 @@ export interface WorldProps {
   onNear: (id: string | null) => void;
   /** 3D only: the device can't keep up → switch to 2D */
   onLowFps?: () => void;
+  /** 3D could not start or the GPU dropped the context: switch to 2D. */
+  onFail?: () => void;
 }

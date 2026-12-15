@@ -3,7 +3,7 @@
  * The world (3D or Lite 2D) only draws and reports interactions; all rules live here,
  * so both modes behave the same.
  */
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Component, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { X, Coins, Play, Snail, Languages, Lightbulb, Hand, Box as BoxIcon, Monitor, Loader2, Info, CircleCheck } from 'lucide-react';
 import type { ActionStep, DriveStep, Level, VoiceStep } from './types';
 import type { Language } from '../lib/content';
@@ -28,7 +28,7 @@ interface Props {
   level: Level;
   lang: Language;
   mode: '3d' | '2d';
-  onModeChange: (m: '3d' | '2d', reason: 'user' | 'low-fps') => void;
+  onModeChange: (m: '3d' | '2d', reason: 'user' | 'low-fps' | '3d-failed') => void;
   onExit: () => void;
 }
 
@@ -391,7 +391,9 @@ export default function GameScreen({ level, lang, mode, onModeChange, onExit }: 
       <div className="relative min-h-0 flex-1 overflow-hidden bg-[#cfe8ff]">
         {mode === '3d' ? (
           <Suspense fallback={<div className="grid h-full place-items-center text-navy"><Loader2 aria-hidden="true" className="size-10 animate-spin" /><span className="sr-only">{t('Yuklanmoqda')}</span></div>}>
-            <World3D {...worldProps} onLowFps={() => onModeChange('2d', 'low-fps')} />
+            <World3DGuard onFail={() => onModeChange('2d', '3d-failed')}>
+              <World3D {...worldProps} onLowFps={() => onModeChange('2d', 'low-fps')} onFail={() => onModeChange('2d', '3d-failed')} />
+            </World3DGuard>
           </Suspense>
         ) : (
           <World2D {...worldProps} />
@@ -573,4 +575,19 @@ export default function GameScreen({ level, lang, mode, onModeChange, onExit }: 
       )}
     </div>
   );
+}
+
+/** If the 3D world throws (no GPU, blocked WebGL, chunk failed to load), fall back to 2D instead of a blank screen. */
+class World3DGuard extends Component<{ onFail: () => void; children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch(error: unknown) {
+    console.warn('3D failed, switching to 2D', error);
+    this.props.onFail();
+  }
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
 }
