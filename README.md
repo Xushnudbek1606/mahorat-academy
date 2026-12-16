@@ -22,7 +22,7 @@ npm start          # production: serves dist/ + /api on one port (PORT, default 
 
 **Deploy options**
 - **With the backend (recommended):** run `npm run build && npm start` on a VPS (behind nginx, set `TRUST_PROXY=1`). One process serves the site and the API.
-- **Static only** (Vercel/Netlify): `dist/` works on its own. Izohchi then answers from the ready phrase list in the browser, and the quiz form shows an error and offers to send the result straight to the Telegram bot. To use a backend on another domain, set `VITE_API_BASE=https://api.example.com` at build time (and allow CORS there).
+- **Static only** (Vercel/Netlify, step-by-step in Uzbek: [docs/DEPLOY-VERCEL.md](docs/DEPLOY-VERCEL.md)): `dist/` works on its own. Izohchi then answers from the ready phrase list in the browser, and the quiz form shows an error and offers to send the result straight to the Telegram bot. To use a backend on another domain, set `VITE_API_BASE=https://api.example.com` at build time (and allow CORS there).
 
 ### Configuration
 
