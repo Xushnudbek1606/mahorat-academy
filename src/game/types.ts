@@ -62,6 +62,8 @@ interface StepBase {
   task: string;
   /** Izohchi tip in Uzbek when the player is wrong */
   tip: string;
+  /** the same tip for another target language (it names the words in that language); falls back to `tip` */
+  tips?: Localized;
   /** NPC reaction line after success (optional) */
   reply?: Localized;
   /** virtual salary for this step */
@@ -101,7 +103,7 @@ export interface Level {
   id: string;
   code: string; // "A", "B"
   profession: string;
-  scene: 'construction' | 'checkpoint';
+  scene: 'construction' | 'checkpoint' | 'workplace';
   access: 'free' | 'premium';
   title: string;
   subtitle: string;

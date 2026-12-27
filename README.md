@@ -78,8 +78,8 @@ The site opens `https://t.me/mahorat_izohchi_bot?start=…`. The bot should hand
 ```
 src/
   content/            ← all text content as JSON (edit these, not the components)
-    professions.json  12 professions (id, icon, Uzbek name)
-    languages.json    5 target languages (code, speech code, countries)
+    professions.json  18 professions (id, icon, Uzbek name)
+    languages.json    8 target languages (code, speech code, countries)
     phrases.json      phrases with translations + Uzbek-letter pronunciation
     program.json      12-week programme
     pricing.json      plans, prices, compensation rate
@@ -138,18 +138,21 @@ The demo shows the first 3 phrases of the chosen profession (in file order), the
 1. Add `{ "id": "cleaner", "icon": "sparkles", "uz": "Farrosh" }` to `professions.json`.
 2. If the icon is new, import it from `lucide-react` in `src/lib/icons.ts` and add it to the `icons` map (see https://lucide.dev/icons).
 3. Add at least 3 phrases with `"profession": "cleaner"` to `phrases.json`.
+4. That is all: the simulator builds a conversation shift for it automatically (`src/game/levels/talk.ts`), in every language its phrases are translated into.
 
 ### A new language
 1. Add it to `languages.json`, e.g. `{ "code": "tr", "speech": "tr-TR", "uz": "Turk tili", "short": "TR", "countries": "Turkiya" }`.
-2. Add `"tr"` to the `LangCode` type in `src/lib/content.ts`.
-3. Add `"tr": { "text": …, "pron": … }` to phrases. Phrases without that language are skipped automatically.
-4. If the script is not Latin/Cyrillic/Korean/Chinese, add a `:lang(xx)` font rule in `src/index.css`.
+2. Add `"tr": { "text": …, "pron": … }` to phrases. Phrases without that language are skipped automatically.
+3. No code change is needed: the site, the quiz, Izohchi (the server accepts every code in `languages.json`) and the conversation shifts pick it up. For a clearer AI prompt, add the language's English name to `LANG_NAMES` in `server/izohchi.ts`; for the supervisor's name and greeting in the conversation shifts, add it to `SUPERVISOR`, `GREETING` and `OK_REPLY` in `src/game/levels/talk.ts`.
+4. The two hand-made shifts (builder, driver) need their own translations in their JSON files.
+5. If the script is not Latin/Cyrillic/Korean/Chinese/Japanese, add a `:lang(xx)` font rule in `src/index.css`.
 
 ### A new simulator level
+Every profession without a hand-made level already has an automatic conversation shift (`talk.ts`). A hand-made level replaces it.
 Levels are JSON files in `src/game/levels/` (format: `src/game/types.ts`). Copy `builder-morning.json` and edit:
 - `npcs`, `objects` (3D `position` [x, z] and 2D `pos2d` in % of the screen), `bounds`.
 - `steps`: `voice` (NPC says `say`, player answers; `answer.<lang>` has `expected`, `pron`, `keywords` — each item is `word|synonym`, 70% must match — and 2 wrong `distractors` for the hint cards), `action` (pick up an object; `effect: wear|hold`, optional `deliverTo` an NPC) or `drive` (drive to a zone).
-- Register it in `src/game/levels/index.ts`. Add test answers to `src/game/matcher.test.ts` and run `npm test`.
+- Register it in `handMade` in `src/game/levels/index.ts`. Optional per-language `tips` replace `tip`. Add test answers to `src/game/matcher.test.ts` and run `npm test`.
 - `access: "premium"` locks a level once `PREMIUM_LOCK_ENABLED` in `src/config.ts` is `true` (it is `false` until payments exist).
 
 ### The quiz

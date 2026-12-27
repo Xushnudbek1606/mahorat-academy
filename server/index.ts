@@ -12,7 +12,7 @@
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { readFileSync, existsSync, statSync, createReadStream } from 'node:fs';
 import { extname, join, normalize, resolve, sep } from 'node:path';
-import { askIzohchi, isMockMode, LANG_NAMES } from './izohchi.ts';
+import { askIzohchi, isMockMode } from './izohchi.ts';
 import { saveLead } from './db.ts';
 import { take } from './rateLimit.ts';
 import type { MockPhrase } from '../src/lib/izohchiMock.ts';
@@ -24,6 +24,10 @@ const TRUST_PROXY = process.env.TRUST_PROXY === '1';
 const DIST = resolve('dist');
 
 const phrases = (JSON.parse(readFileSync('src/content/phrases.json', 'utf8')) as { phrases: MockPhrase[] }).phrases;
+/** Valid target languages = the ones listed in languages.json (adding a language needs no server change). */
+const LANG_CODES = new Set(
+  (JSON.parse(readFileSync('src/content/languages.json', 'utf8')) as { languages: { code: string }[] }).languages.map((l) => l.code),
+);
 
 // ---------- helpers ----------
 function send(res: ServerResponse, status: number, body: unknown) {
@@ -96,7 +100,7 @@ async function handleIzohchi(req: IncomingMessage, res: ServerResponse) {
   const profession = body.profession ? String(body.profession).slice(0, 40) : undefined;
   const clientId = String(body.clientId ?? '').slice(0, 64);
   if (!question || question.length > 300) return send(res, 400, { error: 'bad_question' });
-  if (!LANG_NAMES[lang]) return send(res, 400, { error: 'bad_lang' });
+  if (!LANG_CODES.has(lang)) return send(res, 400, { error: 'bad_lang' });
 
   // Limits: FREE_PER_DAY per device (many mobile users share one IP), plus a looser per-IP cap.
   if (take(`ip:${clientIp(req)}`, IP_PER_DAY) < 0) return send(res, 429, { error: 'limit' });

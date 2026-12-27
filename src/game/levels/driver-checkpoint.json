@@ -7,7 +7,14 @@
   "title": "Chegara punkti",
   "subtitle": "Yuk mashinasi bilan chegaradan o'tasiz. Inspektor savol beradi.",
   "languages": [
-    "en"
+    "en",
+    "ru",
+    "de",
+    "ko",
+    "zh",
+    "tr",
+    "pl",
+    "ja"
   ],
   "player": {
     "start": [
@@ -44,7 +51,14 @@
       "id": "inspector",
       "name": {
         "uz": "Inspektor",
-        "en": "Inspector"
+        "en": "Inspector",
+        "ru": "Инспектор",
+        "de": "Kontrolleur",
+        "ko": "검사관",
+        "zh": "检查员",
+        "tr": "Memur",
+        "pl": "Kontroler",
+        "ja": "検査員"
       },
       "position": [
         -3,
@@ -64,7 +78,14 @@
       "kind": "documents",
       "label": {
         "uz": "hujjatlar",
-        "en": "documents"
+        "en": "documents",
+        "ru": "документы",
+        "de": "Papiere",
+        "ko": "서류",
+        "zh": "文件",
+        "tr": "belgeler",
+        "pl": "dokumenty",
+        "ja": "書類"
       },
       "position": [
         -1.6,
@@ -164,7 +185,14 @@
       "type": "voice",
       "npc": "inspector",
       "say": {
-        "en": "Hello! Show me your documents."
+        "en": "Hello! Show me your documents.",
+        "ru": "Здравствуйте! Покажите ваши документы.",
+        "de": "Guten Tag! Zeigen Sie mir Ihre Papiere.",
+        "ko": "안녕하세요! 서류를 보여 주세요.",
+        "zh": "你好！请出示你的证件。",
+        "tr": "Merhaba! Belgelerinizi gösterin.",
+        "pl": "Dzień dobry! Proszę pokazać dokumenty.",
+        "ja": "こんにちは。書類を見せてください。"
       },
       "sayUz": "Salom! Hujjatlaringizni ko'rsating.",
       "task": "CMR yuk xati va haydovchilik guvohnomasini bering deb ayting.",
@@ -189,7 +217,129 @@
             "Where is the ramp?",
             "The engine is making a strange noise."
           ]
+        },
+        "ru": {
+          "expected": "Вот накладная CMR и водительское удостоверение.",
+          "pron": "Vot nakladnaya tse-em-er i vaditelskaye udastavereniye.",
+          "accepted": [
+            "Вот CMR и мои права."
+          ],
+          "keywords": [
+            "вот",
+            "cmr|накладная|накладную",
+            "водительское|права",
+            "удостоверение|права"
+          ],
+          "distractors": [
+            "Где рампа?",
+            "Двигатель странно шумит."
+          ]
+        },
+        "de": {
+          "expected": "Hier sind der CMR-Frachtbrief und mein Führerschein.",
+          "pron": "Hiyr zint der tse-em-er fraxtbrif unt mayn fyurershayn.",
+          "accepted": [
+            "Hier ist mein CMR und mein Führerschein."
+          ],
+          "keywords": [
+            "hier",
+            "cmr|frachtbrief",
+            "führerschein|fuhrerschein"
+          ],
+          "distractors": [
+            "Wo ist die Rampe?",
+            "Der Motor macht ein seltsames Geräusch."
+          ]
+        },
+        "ko": {
+          "expected": "여기 CMR 운송장과 운전면허증입니다.",
+          "pron": "Yogi si-em-ar unsongjangva unjonmyonhojungimnida.",
+          "accepted": [
+            "여기 CMR하고 면허증이요."
+          ],
+          "keywords": [
+            "여기",
+            "cmr|운송장",
+            "면허"
+          ],
+          "distractors": [
+            "램프가 어디예요?",
+            "엔진에서 이상한 소리가 나요."
+          ]
+        },
+        "zh": {
+          "expected": "这是CMR运单和驾驶证。",
+          "pron": "Je shi si-em-ar yuyndan xe jyashijeng.",
+          "accepted": [
+            "这是CMR运单和我的驾照。"
+          ],
+          "keywords": [
+            "这是",
+            "cmr|运单",
+            "驾驶证|驾照"
+          ],
+          "distractors": [
+            "坡道在哪里？",
+            "发动机有奇怪的声音。"
+          ]
+        },
+        "tr": {
+          "expected": "İşte CMR irsaliyesi ve ehliyetim.",
+          "pron": "Ishte CMR irsaliyesi ve ehliyetim.",
+          "accepted": [
+            "İşte CMR ve ehliyetim."
+          ],
+          "keywords": [
+            "işte|iste",
+            "cmr|irsaliye|irsaliyesi",
+            "ehliyet|ehliyetim"
+          ],
+          "distractors": [
+            "Rampa nerede?",
+            "Motordan garip bir ses geliyor."
+          ]
+        },
+        "pl": {
+          "expected": "Oto list przewozowy CMR i prawo jazdy.",
+          "pron": "Oto list pshevozovi CMR i pravo yazdi.",
+          "accepted": [
+            "Oto CMR i moje prawo jazdy."
+          ],
+          "keywords": [
+            "oto",
+            "cmr|przewozowy",
+            "prawo",
+            "jazdy"
+          ],
+          "distractors": [
+            "Gdzie jest rampa?",
+            "Silnik wydaje dziwny dźwięk."
+          ]
+        },
+        "ja": {
+          "expected": "CMRの運送状と運転免許証です。",
+          "pron": "CMR no unsojo to unten menkyosho desu.",
+          "accepted": [
+            "CMRと運転免許証です。"
+          ],
+          "keywords": [
+            "cmr|運送状",
+            "免許"
+          ],
+          "distractors": [
+            "ランプはどこですか？",
+            "エンジンから変な音がします。"
+          ]
         }
+      },
+      "tips": {
+        "ru": "\"накладная\" — yuk xati, \"водительское удостоверение\" — haydovchilik guvohnomasi. \"Вот…\" — \"Mana...\".",
+        "de": "\"Frachtbrief\" — yuk xati, \"Führerschein\" — haydovchilik guvohnomasi. \"Hier ist…\" — \"Mana...\".",
+        "ko": "\"운송장\" — yuk xati, \"운전면허증\" — haydovchilik guvohnomasi. \"여기…입니다\" — \"Mana...\".",
+        "zh": "\"运单\" — yuk xati, \"驾驶证\" — haydovchilik guvohnomasi. \"这是…\" — \"Mana...\".",
+        "tr": "\"irsaliye\" — yuk xati, \"ehliyet\" — haydovchilik guvohnomasi. \"İşte…\" — \"Mana...\".",
+        "pl": "\"list przewozowy\" — yuk xati, \"prawo jazdy\" — haydovchilik guvohnomasi. \"Oto…\" — \"Mana...\".",
+        "ja": "\"運送状\" — yuk xati, \"運転免許証\" — haydovchilik guvohnomasi. \"…です（こちら）\" — \"Mana...\"."
       }
     },
     {
@@ -203,16 +353,39 @@
       "deliverTo": "inspector",
       "deliverTask": "Hujjatlarni inspektorga bering.",
       "reply": {
-        "en": "Thank you."
+        "en": "Thank you.",
+        "ru": "Спасибо.",
+        "de": "Danke.",
+        "ko": "고마워요.",
+        "zh": "谢谢。",
+        "tr": "Teşekkürler.",
+        "pl": "Dziękuję.",
+        "ja": "ありがとう。"
       },
-      "reward": 50
+      "reward": 50,
+      "tips": {
+        "ru": "Hujjatlar (документы) yuk mashinasi eshigi yonida. Ularni olib, inspektorga bering.",
+        "de": "Hujjatlar (Papiere) yuk mashinasi eshigi yonida. Ularni olib, inspektorga bering.",
+        "ko": "Hujjatlar (서류) yuk mashinasi eshigi yonida. Ularni olib, inspektorga bering.",
+        "zh": "Hujjatlar (文件) yuk mashinasi eshigi yonida. Ularni olib, inspektorga bering.",
+        "tr": "Hujjatlar (belgeler) yuk mashinasi eshigi yonida. Ularni olib, inspektorga bering.",
+        "pl": "Hujjatlar (dokumenty) yuk mashinasi eshigi yonida. Ularni olib, inspektorga bering.",
+        "ja": "Hujjatlar (書類) yuk mashinasi eshigi yonida. Ularni olib, inspektorga bering."
+      }
     },
     {
       "id": "seal",
       "type": "voice",
       "npc": "inspector",
       "say": {
-        "en": "Is the seal intact? What is the cargo weight?"
+        "en": "Is the seal intact? What is the cargo weight?",
+        "ru": "Пломба целая? Какой вес груза?",
+        "de": "Ist die Plombe unversehrt? Wie schwer ist die Ladung?",
+        "ko": "봉인은 괜찮아요? 화물 무게는요?",
+        "zh": "铅封完好吗？货物多重？",
+        "tr": "Mühür sağlam mı? Yük ne kadar ağır?",
+        "pl": "Czy plomba jest nienaruszona? Ile waży ładunek?",
+        "ja": "封印は大丈夫ですか？積荷の重さは？"
       },
       "sayUz": "Plomba butunmi? Yukning og'irligi qancha?",
       "task": "Plomba butun, yuk og'irligi 20 tonna ekanini ayting.",
@@ -237,7 +410,135 @@
             "The seal is broken.",
             "I need a mechanic."
           ]
+        },
+        "ru": {
+          "expected": "Пломба целая, вес груза 20 тонн.",
+          "pron": "Plomba tselaya, ves gruza dvatsat tonn.",
+          "accepted": [
+            "Пломба целая, груз 20 тонн."
+          ],
+          "keywords": [
+            "пломба",
+            "целая|цела|в порядке",
+            "20|двадцать",
+            "тонн|тонны|тонна"
+          ],
+          "distractors": [
+            "Пломба сломана.",
+            "Мне нужен механик."
+          ]
+        },
+        "de": {
+          "expected": "Die Plombe ist unversehrt, das Ladungsgewicht beträgt 20 Tonnen.",
+          "pron": "Di plombe ist unferzert, das ladungsgevixt betrekt tsvantsix tonnen.",
+          "accepted": [
+            "Die Plombe ist intakt, die Ladung wiegt 20 Tonnen."
+          ],
+          "keywords": [
+            "plombe",
+            "unversehrt|intakt|in ordnung",
+            "20|zwanzig",
+            "tonnen|tonne"
+          ],
+          "distractors": [
+            "Die Plombe ist kaputt.",
+            "Ich brauche einen Mechaniker."
+          ]
+        },
+        "ko": {
+          "expected": "봉인은 이상 없고, 화물 무게는 20톤입니다.",
+          "pron": "Bongini isang opgo, hvamul mugenun isip tonimnida.",
+          "accepted": [
+            "봉인 괜찮고 20톤입니다."
+          ],
+          "keywords": [
+            "봉인",
+            "이상 없|괜찮",
+            "20|이십",
+            "톤"
+          ],
+          "distractors": [
+            "봉인이 뜯어졌어요.",
+            "정비사가 필요해요."
+          ]
+        },
+        "zh": {
+          "expected": "铅封完好，货物重二十吨。",
+          "pron": "Chyanfeng vanxao, xuovu jung ershi dun.",
+          "accepted": [
+            "铅封完好，货物二十吨。"
+          ],
+          "keywords": [
+            "铅封",
+            "完好|没问题",
+            "20|二十",
+            "吨"
+          ],
+          "distractors": [
+            "铅封坏了。",
+            "我需要修理工。"
+          ]
+        },
+        "tr": {
+          "expected": "Mühür sağlam, yük ağırlığı 20 ton.",
+          "pron": "Myuhyur sag'lam, yuk ag'irlig'i yirmi ton.",
+          "accepted": [
+            "Mühür sağlam, yük 20 ton."
+          ],
+          "keywords": [
+            "mühür|muhur",
+            "sağlam|saglam",
+            "20|yirmi",
+            "ton"
+          ],
+          "distractors": [
+            "Mühür kırık.",
+            "Tamirci lazım."
+          ]
+        },
+        "pl": {
+          "expected": "Plomba jest nienaruszona, ładunek waży 20 ton.",
+          "pron": "Plomba yest nenarushona, uadunek vaji dvadzeshcha ton.",
+          "accepted": [
+            "Plomba jest cała, ładunek waży 20 ton."
+          ],
+          "keywords": [
+            "plomba",
+            "nienaruszona|cała|cala|w porządku",
+            "20|dwadzieścia",
+            "ton|tony"
+          ],
+          "distractors": [
+            "Plomba jest zerwana.",
+            "Potrzebuję mechanika."
+          ]
+        },
+        "ja": {
+          "expected": "封印は無事です。積荷は20トンです。",
+          "pron": "Fuin wa buji desu. Tsumini wa nijutton desu.",
+          "accepted": [
+            "封印は大丈夫です。20トンです。"
+          ],
+          "keywords": [
+            "封印",
+            "無事|大丈夫",
+            "20|二十|にじゅう",
+            "トン"
+          ],
+          "distractors": [
+            "封印が壊れています。",
+            "整備士が必要です。"
+          ]
         }
+      },
+      "tips": {
+        "ru": "\"пломба\" — plomba, \"целая\" — butun, \"двадцать тонн\" — 20 tonna.",
+        "de": "\"Plombe\" — plomba, \"unversehrt\" — butun, \"zwanzig Tonnen\" — 20 tonna.",
+        "ko": "\"봉인\" — plomba, \"이상 없음\" — butun, \"이십 톤\" — 20 tonna.",
+        "zh": "\"铅封\" — plomba, \"完好\" — butun, \"二十吨\" — 20 tonna.",
+        "tr": "\"mühür\" — plomba, \"sağlam\" — butun, \"yirmi ton\" — 20 tonna.",
+        "pl": "\"plomba\" — plomba, \"nienaruszona\" — butun, \"dwadzieścia ton\" — 20 tonna.",
+        "ja": "\"封印\" — plomba, \"無事\" — butun, \"20トン（にじゅっとん）\" — 20 tonna."
       }
     },
     {
@@ -245,14 +546,30 @@
       "type": "drive",
       "npc": "inspector",
       "say": {
-        "en": "OK. Drive to ramp 4."
+        "en": "OK. Drive to ramp 4.",
+        "ru": "Хорошо. Езжайте к рампе номер 4.",
+        "de": "Okay. Fahren Sie zu Rampe 4.",
+        "ko": "네. 4번 램프로 가세요.",
+        "zh": "好的。请开到四号坡道。",
+        "tr": "Tamam. 4 numaralı rampaya gidin.",
+        "pl": "Dobrze. Jedź do rampy numer 4.",
+        "ja": "わかりました。4番ランプに行ってください。"
       },
       "sayUz": "Yaxshi. 4-rampaga boring.",
       "task": "Shlagbaum ochildi. Mashinani to'g'ri rampaga olib boring.",
       "tip": "\"Ramp four\" — 4-rampa. Raqamlarga qarang: one, two, three, FOUR, five.",
       "target": "ramp4",
       "opens": "barrier",
-      "reward": 100
+      "reward": 100,
+      "tips": {
+        "ru": "\"четвёртая рампа\" — 4-rampa. Raqamlarga qarang: один, два, три, ЧЕТЫРЕ, пять.",
+        "de": "\"Rampe vier\" — 4-rampa. Raqamlarga qarang: eins, zwei, drei, VIER, fünf.",
+        "ko": "\"4번 램프\" — 4-rampa. Raqamlarga qarang: 일, 이, 삼, 사(4), 오.",
+        "zh": "\"四号坡道\" — 4-rampa. Raqamlarga qarang: 一、二、三、四、五.",
+        "tr": "\"dört numaralı rampa\" — 4-rampa. Raqamlarga qarang: bir, iki, üç, DÖRT, beş.",
+        "pl": "\"rampa cztery\" — 4-rampa. Raqamlarga qarang: jeden, dwa, trzy, CZTERY, pięć.",
+        "ja": "\"4番ランプ\" — 4-rampa. Raqamlarga qarang: いち、に、さん、よん(4)、ご."
+      }
     }
   ]
 }

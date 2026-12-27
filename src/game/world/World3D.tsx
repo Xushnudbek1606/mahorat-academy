@@ -67,10 +67,12 @@ function Scene({ level, state, input, actionTick, onInteract, onNear, onLowFps }
       {/* ground: click to walk there */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} onClick={(e) => goTo(e, null, e.point.x, e.point.z, 0.2)}>
         <planeGeometry args={[80, 80]} />
-        <Mat color={level.scene === 'construction' ? '#d9c39a' : '#9cc47a'} />
+        <Mat color={GROUND[level.scene]} />
       </mesh>
 
-      {level.scene === 'construction' ? <ConstructionSet /> : <CheckpointSet level={level} barrierOpen={state.barrierOpen} />}
+      {level.scene === 'construction' && <ConstructionSet />}
+      {level.scene === 'checkpoint' && <CheckpointSet level={level} barrierOpen={state.barrierOpen} />}
+      {level.scene === 'workplace' && <WorkplaceSet />}
 
       {level.npcs.map((n) => (
         <group key={n.id} position={[n.position[0], 0, n.position[1]]} onClick={(e) => goTo(e, n.id, n.position[0], n.position[1], NEAR_NPC - 0.3)}>
@@ -281,6 +283,35 @@ function Zone({ label, position, size, hint, onClick }: { label: string; positio
 }
 
 /** Static construction-site set dressing. */
+const GROUND: Record<Level['scene'], string> = { construction: '#d9c39a', checkpoint: '#9cc47a', workplace: '#c9ced6' };
+
+/** Neutral indoor workplace for the conversation shifts of every profession. */
+function WorkplaceSet() {
+  return (
+    <group>
+      {/* back and side walls */}
+      <Box size={[18, 4, 0.3]} color="#e9eef5" position={[0, 2, -7]} />
+      <Box size={[0.3, 4, 14]} color="#dfe5ee" position={[-9, 2, 0]} />
+      <Box size={[0.3, 4, 14]} color="#dfe5ee" position={[9, 2, 0]} />
+      <Box size={[18, 0.4, 0.32]} color="#2F6BDB" position={[0, 1.1, -6.84]} />
+      {/* door and window */}
+      <Box size={[1.6, 2.8, 0.1]} color="#8a5a2b" position={[-6, 1.4, -6.8]} />
+      <Box size={[4, 1.6, 0.1]} color="#9fd0ff" position={[3, 2.4, -6.8]} />
+      {/* table with papers */}
+      <Box size={[3, 0.1, 1.2]} color="#8a5a2b" position={[0, 0.82, -3]} />
+      {[-1.3, 1.3].map((x) => <Box key={x} size={[0.1, 0.8, 1]} color="#6b4421" position={[x, 0.4, -3]} />)}
+      <Box size={[0.6, 0.02, 0.4]} color="#ffffff" position={[0.6, 0.88, -3]} />
+      {/* shelves with boxes */}
+      <Box size={[0.6, 2.4, 3]} color="#9aa3b2" position={[-8.4, 1.2, -2]} />
+      {[0.6, 1.4, 2.2].map((y) => <Box key={y} size={[0.55, 0.5, 0.8]} color="#F2B33D" position={[-8.3, y, -2.6]} />)}
+      {[0.6, 1.4].map((y) => <Box key={y} size={[0.55, 0.5, 0.8]} color="#c0623f" position={[-8.3, y, -1.4]} />)}
+      {/* plant */}
+      <Box size={[0.6, 0.6, 0.6]} color="#b07a43" position={[7.8, 0.3, -6]} />
+      <Box size={[0.9, 1.1, 0.9]} color="#3f9b5a" position={[7.8, 1.15, -6]} />
+    </group>
+  );
+}
+
 function ConstructionSet() {
   const fence = useMemo(() => {
     const posts: [number, number][] = [];

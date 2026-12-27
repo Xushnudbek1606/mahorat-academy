@@ -7,17 +7,21 @@ import { mockAnswer, type IzohchiAnswer, type MockPhrase } from '../src/lib/izoh
 
 export type { IzohchiAnswer };
 
+/** Clearer names for the model; a language missing here is passed by its code from languages.json. */
 export const LANG_NAMES: Record<string, string> = {
   en: 'English (US)',
   ru: 'Russian',
   de: 'German',
   ko: 'Korean',
   zh: 'Chinese (Mandarin, simplified characters)',
+  tr: 'Turkish',
+  pl: 'Polish',
+  ja: 'Japanese (natural polite form, kana and kanji)',
 };
 
 const MODEL = process.env.IZOHCHI_MODEL || 'claude-opus-5-5';
 
-const SYSTEM = `You are Izohchi, the assistant of Mahorat Academy. You help Uzbek workers who are going to work abroad (drivers, builders, nurses, electricians, welders, plumbers, cooks, factory, farm and warehouse workers, mechanics, teachers). Many are 30–55 years old and are not language experts.
+const SYSTEM = `You are Izohchi, the assistant of Mahorat Academy. You help Uzbek workers who are going to work abroad (drivers, builders, nurses, electricians, welders, plumbers, cooks, factory, farm and warehouse workers, mechanics, teachers, couriers, caregivers, hotel staff, cleaners, seamstresses, painters). Many are 30–55 years old and are not language experts.
 
 The user asks in Uzbek (Latin or Cyrillic script) how to say something at work. Reply with:
 - translation: one short, natural phrase a worker would really say at work in the target language, in that language's normal script. Polite but simple. No alternatives, no quotes.
@@ -69,7 +73,7 @@ export async function askIzohchi(
     messages: [
       {
         role: 'user',
-        content: `Target language: ${LANG_NAMES[lang] ?? 'English (US)'}\nWorker's profession: ${profession || 'not given'}\n<question>${question}</question>`,
+        content: `Target language: ${LANG_NAMES[lang] ?? `language code "${lang}"`}\nWorker's profession: ${profession || 'not given'}\n<question>${question}</question>`,
       },
     ],
   });

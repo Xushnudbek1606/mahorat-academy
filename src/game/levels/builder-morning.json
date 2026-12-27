@@ -7,7 +7,14 @@
   "title": "Usta bilan ertalab",
   "subtitle": "Qurilish maydoni. Usta sizga vazifa beradi.",
   "languages": [
-    "en"
+    "en",
+    "ru",
+    "de",
+    "ko",
+    "zh",
+    "tr",
+    "pl",
+    "ja"
   ],
   "player": {
     "start": [
@@ -30,7 +37,14 @@
       "id": "foreman",
       "name": {
         "uz": "Usta",
-        "en": "Foreman"
+        "en": "Foreman",
+        "ru": "Прораб",
+        "de": "Polier",
+        "ko": "반장님",
+        "zh": "工长",
+        "tr": "Ustabaşı",
+        "pl": "Brygadzista",
+        "ja": "現場監督"
       },
       "position": [
         0,
@@ -50,7 +64,14 @@
       "kind": "helmet",
       "label": {
         "uz": "kaska",
-        "en": "helmet"
+        "en": "helmet",
+        "ru": "каска",
+        "de": "Helm",
+        "ko": "안전모",
+        "zh": "安全帽",
+        "tr": "baret",
+        "pl": "kask",
+        "ja": "ヘルメット"
       },
       "position": [
         -5,
@@ -66,7 +87,14 @@
       "kind": "hammer",
       "label": {
         "uz": "bolg'a",
-        "en": "hammer"
+        "en": "hammer",
+        "ru": "молоток",
+        "de": "Hammer",
+        "ko": "망치",
+        "zh": "锤子",
+        "tr": "çekiç",
+        "pl": "młotek",
+        "ja": "ハンマー"
       },
       "position": [
         3.5,
@@ -82,7 +110,14 @@
       "kind": "drill",
       "label": {
         "uz": "drel",
-        "en": "drill"
+        "en": "drill",
+        "ru": "дрель",
+        "de": "Bohrmaschine",
+        "ko": "드릴",
+        "zh": "电钻",
+        "tr": "matkap",
+        "pl": "wiertarka",
+        "ja": "ドリル"
       },
       "position": [
         5,
@@ -98,7 +133,14 @@
       "kind": "tape",
       "label": {
         "uz": "ruletka",
-        "en": "measuring tape"
+        "en": "measuring tape",
+        "ru": "рулетка",
+        "de": "Maßband",
+        "ko": "줄자",
+        "zh": "卷尺",
+        "tr": "şerit metre",
+        "pl": "miarka",
+        "ja": "メジャー"
       },
       "position": [
         6.5,
@@ -116,7 +158,14 @@
       "type": "action",
       "npc": "foreman",
       "say": {
-        "en": "Good morning! Put on your helmet."
+        "en": "Good morning! Put on your helmet.",
+        "ru": "Доброе утро! Наденьте каску.",
+        "de": "Guten Morgen! Setzen Sie Ihren Helm auf.",
+        "ko": "좋은 아침이에요! 안전모를 쓰세요.",
+        "zh": "早上好！请戴上安全帽。",
+        "tr": "Günaydın! Baretinizi takın.",
+        "pl": "Dzień dobry! Załóż kask.",
+        "ja": "おはようございます！ヘルメットをかぶってください。"
       },
       "sayUz": "Xayrli tong! Kaskangizni kiying.",
       "task": "Kaskani toping va kiying.",
@@ -124,16 +173,39 @@
       "target": "helmet",
       "effect": "wear",
       "reply": {
-        "en": "Good. Safety first."
+        "en": "Good. Safety first.",
+        "ru": "Хорошо. Безопасность прежде всего.",
+        "de": "Gut. Sicherheit geht vor.",
+        "ko": "좋아요. 안전이 먼저예요.",
+        "zh": "很好。安全第一。",
+        "tr": "Güzel. Önce güvenlik.",
+        "pl": "Dobrze. Bezpieczeństwo przede wszystkim.",
+        "ja": "いいですね。安全第一です。"
       },
-      "reward": 50
+      "reward": 50,
+      "tips": {
+        "ru": "\"каска\" — kaska. U chap tomondagi skameykada turibdi.",
+        "de": "\"Helm\" — kaska. U chap tomondagi skameykada turibdi.",
+        "ko": "\"안전모\" — kaska. U chap tomondagi skameykada turibdi.",
+        "zh": "\"安全帽\" — kaska. U chap tomondagi skameykada turibdi.",
+        "tr": "\"baret\" — kaska. U chap tomondagi skameykada turibdi.",
+        "pl": "\"kask\" — kaska. U chap tomondagi skameykada turibdi.",
+        "ja": "\"ヘルメット\" — kaska. U chap tomondagi skameykada turibdi."
+      }
     },
     {
       "id": "hammer",
       "type": "action",
       "npc": "foreman",
       "say": {
-        "en": "Bring me the hammer."
+        "en": "Bring me the hammer.",
+        "ru": "Принесите мне молоток.",
+        "de": "Bringen Sie mir den Hammer.",
+        "ko": "망치 좀 가져다 주세요.",
+        "zh": "把锤子拿给我。",
+        "tr": "Bana çekici getirin.",
+        "pl": "Przynieś mi młotek.",
+        "ja": "ハンマーを持ってきてください。"
       },
       "sayUz": "Menga bolg'ani olib keling.",
       "task": "Asboblar orasidan kerakligini oling.",
@@ -143,23 +215,53 @@
       "deliverTo": "foreman",
       "deliverTask": "Endi uni ustaga olib boring.",
       "reply": {
-        "en": "Thank you."
+        "en": "Thank you.",
+        "ru": "Спасибо.",
+        "de": "Danke.",
+        "ko": "고마워요.",
+        "zh": "谢谢。",
+        "tr": "Teşekkürler.",
+        "pl": "Dziękuję.",
+        "ja": "ありがとう。"
       },
-      "reward": 50
+      "reward": 50,
+      "tips": {
+        "ru": "\"молоток\" — bolg'a. \"дрель\" — drel, \"рулетка\" — ruletka.",
+        "de": "\"Hammer\" — bolg'a. \"Bohrmaschine\" — drel, \"Maßband\" — ruletka.",
+        "ko": "\"망치\" — bolg'a. \"드릴\" — drel, \"줄자\" — ruletka.",
+        "zh": "\"锤子\" — bolg'a. \"电钻\" — drel, \"卷尺\" — ruletka.",
+        "tr": "\"çekiç\" — bolg'a. \"matkap\" — drel, \"şerit metre\" — ruletka.",
+        "pl": "\"młotek\" — bolg'a. \"wiertarka\" — drel, \"miarka\" — ruletka.",
+        "ja": "\"ハンマー\" — bolg'a. \"ドリル\" — drel, \"メジャー\" — ruletka."
+      }
     },
     {
       "id": "formwork",
       "type": "voice",
       "npc": "foreman",
       "say": {
-        "en": "Is the formwork ready?"
+        "en": "Is the formwork ready?",
+        "ru": "Опалубка готова?",
+        "de": "Ist die Schalung fertig?",
+        "ko": "거푸집 준비됐어요?",
+        "zh": "模板准备好了吗？",
+        "tr": "Kalıp hazır mı?",
+        "pl": "Czy szalunek jest gotowy?",
+        "ja": "型枠の準備はできていますか？"
       },
       "sayUz": "Qolip tayyormi?",
       "task": "Qolip beton quyishga tayyor ekanini ayting.",
       "answerUz": "Qolip beton quyishga tayyor.",
       "tip": "\"Formwork\" — qolip, \"pouring concrete\" — beton quyish. Sekin takrorlang.",
       "reply": {
-        "en": "Great. Let's start pouring."
+        "en": "Great. Let's start pouring.",
+        "ru": "Отлично. Начинаем заливку.",
+        "de": "Super. Wir fangen mit dem Betonieren an.",
+        "ko": "좋아요. 타설을 시작합시다.",
+        "zh": "太好了。开始浇筑吧。",
+        "tr": "Harika. Dökmeye başlayalım.",
+        "pl": "Świetnie. Zaczynamy betonowanie.",
+        "ja": "いいですね。打設を始めましょう。"
       },
       "reward": 100,
       "answer": {
@@ -179,7 +281,134 @@
             "The formwork is broken.",
             "I need a measuring tape."
           ]
+        },
+        "ru": {
+          "expected": "Опалубка готова к заливке бетона.",
+          "pron": "Apalubka gatova k zalifke betona.",
+          "accepted": [
+            "Да, опалубка готова к заливке бетона.",
+            "Опалубка готова."
+          ],
+          "keywords": [
+            "опалубка|опалубку",
+            "готова|готов",
+            "заливке|заливки|бетона|бетон"
+          ],
+          "distractors": [
+            "Опалубка сломана.",
+            "Мне нужна рулетка."
+          ]
+        },
+        "de": {
+          "expected": "Die Schalung ist bereit zum Betonieren.",
+          "pron": "Di shalung ist berayt tsum betoniren.",
+          "accepted": [
+            "Ja, die Schalung ist bereit zum Betonieren."
+          ],
+          "keywords": [
+            "schalung",
+            "bereit|fertig",
+            "betonieren|beton"
+          ],
+          "distractors": [
+            "Die Schalung ist kaputt.",
+            "Ich brauche ein Maßband."
+          ]
+        },
+        "ko": {
+          "expected": "거푸집은 콘크리트 타설 준비가 됐어요.",
+          "pron": "Gopujibun konkuritu tasol junbiga dvessoyo.",
+          "accepted": [
+            "네, 거푸집 준비됐어요.",
+            "거푸집은 준비가 됐어요."
+          ],
+          "keywords": [
+            "거푸집",
+            "준비",
+            "콘크리트|타설"
+          ],
+          "distractors": [
+            "거푸집이 부서졌어요.",
+            "줄자가 필요해요."
+          ]
+        },
+        "zh": {
+          "expected": "模板已经准备好浇筑混凝土了。",
+          "pron": "Muban yijing junbey xao jyaoju xunningtu le.",
+          "accepted": [
+            "是的，模板准备好了。",
+            "模板好了，可以浇筑混凝土了。"
+          ],
+          "keywords": [
+            "模板",
+            "准备好|好了",
+            "混凝土|浇筑"
+          ],
+          "distractors": [
+            "模板坏了。",
+            "我需要卷尺。"
+          ]
+        },
+        "tr": {
+          "expected": "Kalıp beton dökmeye hazır.",
+          "pron": "Kalip beton dyokmeye hazir.",
+          "accepted": [
+            "Evet, kalıp beton dökmeye hazır.",
+            "Kalıp hazır."
+          ],
+          "keywords": [
+            "kalıp|kalip",
+            "hazır|hazir",
+            "beton|dökmeye|dokmeye"
+          ],
+          "distractors": [
+            "Kalıp kırıldı.",
+            "Bana şerit metre lazım."
+          ]
+        },
+        "pl": {
+          "expected": "Szalunek jest gotowy do betonowania.",
+          "pron": "Shalunek yest gotovi do betonovanya.",
+          "accepted": [
+            "Tak, szalunek jest gotowy do betonowania.",
+            "Szalunek jest gotowy."
+          ],
+          "keywords": [
+            "szalunek",
+            "gotowy",
+            "betonowania|betonowanie|beton"
+          ],
+          "distractors": [
+            "Szalunek jest zepsuty.",
+            "Potrzebuję miarki."
+          ]
+        },
+        "ja": {
+          "expected": "型枠はコンクリートを打つ準備ができています。",
+          "pron": "Katawaku wa konkurito o utsu junbi ga dekite imasu.",
+          "accepted": [
+            "はい、型枠の準備ができています。",
+            "型枠はできています。"
+          ],
+          "keywords": [
+            "型枠|かたわく",
+            "準備|できて",
+            "コンクリート|打"
+          ],
+          "distractors": [
+            "型枠が壊れています。",
+            "メジャーが必要です。"
+          ]
         }
+      },
+      "tips": {
+        "ru": "\"опалубка\" — qolip, \"заливка бетона\" — beton quyish. Sekin takrorlang.",
+        "de": "\"Schalung\" — qolip, \"Betonieren\" — beton quyish. Sekin takrorlang.",
+        "ko": "\"거푸집\" — qolip, \"콘크리트 타설\" — beton quyish. Sekin takrorlang.",
+        "zh": "\"模板\" — qolip, \"浇筑混凝土\" — beton quyish. Sekin takrorlang.",
+        "tr": "\"kalıp\" — qolip, \"beton dökme\" — beton quyish. Sekin takrorlang.",
+        "pl": "\"szalunek\" — qolip, \"betonowanie\" — beton quyish. Sekin takrorlang.",
+        "ja": "\"型枠\" — qolip, \"コンクリート打設\" — beton quyish. Sekin takrorlang."
       }
     },
     {
@@ -187,14 +416,28 @@
       "type": "voice",
       "npc": "foreman",
       "say": {
-        "en": "What do you need?"
+        "en": "What do you need?",
+        "ru": "Что вам нужно?",
+        "de": "Was brauchen Sie?",
+        "ko": "뭐가 필요해요?",
+        "zh": "你需要什么？",
+        "tr": "Neye ihtiyacınız var?",
+        "pl": "Czego potrzebujesz?",
+        "ja": "何が必要ですか？"
       },
       "sayUz": "Sizga nima kerak?",
       "task": "Perforator va ruletka kerakligini ayting.",
       "answerUz": "Menga perforator va ruletka kerak.",
       "tip": "\"Rotary hammer\" — perforator, \"measuring tape\" — ruletka. \"I need...\" — \"Menga ... kerak\".",
       "reply": {
-        "en": "OK, take them from the rack."
+        "en": "OK, take them from the rack.",
+        "ru": "Хорошо, возьмите со стеллажа.",
+        "de": "Okay, nehmen Sie sie aus dem Regal.",
+        "ko": "네, 선반에서 가져가세요.",
+        "zh": "好的，从架子上拿吧。",
+        "tr": "Tamam, raftan alın.",
+        "pl": "Dobrze, weź je z regału.",
+        "ja": "わかりました。棚から取ってください。"
       },
       "reward": 100,
       "answer": {
@@ -215,7 +458,128 @@
             "I need a break.",
             "The seal is intact."
           ]
+        },
+        "ru": {
+          "expected": "Мне нужны перфоратор и рулетка.",
+          "pron": "Mne nujni perforator i ruletka.",
+          "accepted": [
+            "Перфоратор и рулетка, пожалуйста."
+          ],
+          "keywords": [
+            "нужны|нужен|нужно|пожалуйста",
+            "перфоратор",
+            "рулетка|рулетку"
+          ],
+          "distractors": [
+            "Мне нужен перерыв.",
+            "Пломба целая."
+          ]
+        },
+        "de": {
+          "expected": "Ich brauche einen Bohrhammer und ein Maßband.",
+          "pron": "Ix brauxe aynen Borhammer unt ayn Masbant.",
+          "accepted": [
+            "Einen Bohrhammer und ein Maßband, bitte."
+          ],
+          "keywords": [
+            "brauche|bitte",
+            "bohrhammer|bohr hammer",
+            "maßband|massband|maß band"
+          ],
+          "distractors": [
+            "Ich brauche eine Pause.",
+            "Die Plombe ist unversehrt."
+          ]
+        },
+        "ko": {
+          "expected": "해머 드릴하고 줄자가 필요해요.",
+          "pron": "Hemo deuril hago julja piryoheyo.",
+          "accepted": [
+            "해머 드릴이랑 줄자 주세요."
+          ],
+          "keywords": [
+            "필요|주세요",
+            "해머|드릴",
+            "줄자"
+          ],
+          "distractors": [
+            "좀 쉬어야 해요.",
+            "봉인은 이상 없어요."
+          ]
+        },
+        "zh": {
+          "expected": "我需要电锤和卷尺。",
+          "pron": "Vo syuyao dyanchuey xe jyuanchi.",
+          "accepted": [
+            "请给我电锤和卷尺。"
+          ],
+          "keywords": [
+            "需要|请给我",
+            "电锤",
+            "卷尺"
+          ],
+          "distractors": [
+            "我需要休息一下。",
+            "铅封完好。"
+          ]
+        },
+        "tr": {
+          "expected": "Bana kırıcı ve şerit metre lazım.",
+          "pron": "Bana kiriji ve sherit metre lazim.",
+          "accepted": [
+            "Kırıcı ve şerit metre, lütfen."
+          ],
+          "keywords": [
+            "lazım|lazim|lütfen|lutfen",
+            "kırıcı|kirici",
+            "şerit|serit|metre"
+          ],
+          "distractors": [
+            "Mola vermem lazım.",
+            "Mühür sağlam."
+          ]
+        },
+        "pl": {
+          "expected": "Potrzebuję młotowiertarki i miarki.",
+          "pron": "Potshebuye muotovyertarki i myarki.",
+          "accepted": [
+            "Młotowiertarkę i miarkę, proszę."
+          ],
+          "keywords": [
+            "potrzebuję|potrzebuje|proszę|prosze",
+            "młotowiertarki|młotowiertarkę|mlotowiertarki",
+            "miarki|miarkę|miarke|miarka"
+          ],
+          "distractors": [
+            "Potrzebuję przerwy.",
+            "Plomba jest nienaruszona."
+          ]
+        },
+        "ja": {
+          "expected": "ハンマードリルとメジャーが必要です。",
+          "pron": "Hanma doriru to meja ga hitsuyo desu.",
+          "accepted": [
+            "ハンマードリルとメジャーをください。"
+          ],
+          "keywords": [
+            "必要|ください",
+            "ハンマードリル|ドリル",
+            "メジャー"
+          ],
+          "distractors": [
+            "休憩が必要です。",
+            "封印は無事です。"
+          ]
         }
+      },
+      "tips": {
+        "ru": "\"перфоратор\" — perforator, \"рулетка\" — ruletka. \"Мне нужен…\" — \"Menga ... kerak\".",
+        "de": "\"Bohrhammer\" — perforator, \"Maßband\" — ruletka. \"Ich brauche…\" — \"Menga ... kerak\".",
+        "ko": "\"해머 드릴\" — perforator, \"줄자\" — ruletka. \"…이/가 필요해요\" — \"Menga ... kerak\".",
+        "zh": "\"电锤\" — perforator, \"卷尺\" — ruletka. \"我需要…\" — \"Menga ... kerak\".",
+        "tr": "\"kırıcı\" — perforator, \"şerit metre\" — ruletka. \"Bana … lazım\" — \"Menga ... kerak\".",
+        "pl": "\"młotowiertarka\" — perforator, \"miarka\" — ruletka. \"Potrzebuję…\" — \"Menga ... kerak\".",
+        "ja": "\"ハンマードリル\" — perforator, \"メジャー\" — ruletka. \"…が必要です\" — \"Menga ... kerak\"."
       }
     }
   ]

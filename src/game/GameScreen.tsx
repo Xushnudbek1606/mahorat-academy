@@ -5,7 +5,7 @@
  */
 import { Component, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { X, Coins, Play, Snail, Languages, Lightbulb, Hand, Box as BoxIcon, Monitor, Loader2, Info, CircleCheck } from 'lucide-react';
-import type { ActionStep, DriveStep, Level, VoiceStep } from './types';
+import type { ActionStep, DriveStep, Level, Step, VoiceStep } from './types';
 import type { Language } from '../lib/content';
 import type { NpcAnim, WorldState } from './world/types';
 import World2D from './world/World2D';
@@ -222,6 +222,9 @@ export default function GameScreen({ level, lang, mode, onModeChange, onExit }: 
     else finishShift(newCoins);
   }, [step, busy, coins, setAnim, lang, stepIndex, level.steps.length, finishShift]);
 
+  /** Uzbek tip for the current language (names the words in that language). */
+  const tipOf = (s: Step) => s.tips?.[lang.code] ?? s.tip;
+
   const mistake = useCallback((text: string, phrase?: string, hintTarget?: string) => {
     if (!step) return;
     stepMistakes.current++;
@@ -259,7 +262,7 @@ export default function GameScreen({ level, lang, mode, onModeChange, onExit }: 
           } else void succeed(stepHinted.current || stepMistakes.current >= 2);
         } else {
           const word = obj.label[lang.code] ?? obj.label.uz;
-          mistake(`Bu — "${word}" (${obj.label.uz}). ${s.tip}`, line, s.target);
+          mistake(`Bu — "${word}" (${obj.label.uz}). ${tipOf(s)}`, line, s.target);
         }
       } else if (id === s.deliverTo) {
         setWorld((w) => ({ ...w, held: null, hintTarget: null }));
@@ -270,7 +273,7 @@ export default function GameScreen({ level, lang, mode, onModeChange, onExit }: 
       if (id === s.target) void succeed(stepMistakes.current >= 2);
       else {
         const z = level.zones?.find((x) => x.id === id);
-        mistake(`Bu — ${z?.label ?? '?'}-rampa. ${s.tip}`, line, s.target);
+        mistake(`Bu — ${z?.label ?? '?'}-rampa. ${tipOf(s)}`, line, s.target);
       }
     }
   }, [step, busy, subPhase, level, lang.code, mistake, succeed, line]);
@@ -282,7 +285,7 @@ export default function GameScreen({ level, lang, mode, onModeChange, onExit }: 
     setHeard(r.heard);
     setStatus(null);
     if (r.accepted) void succeed(stepHinted.current);
-    else mistake((step as VoiceStep).tip, voice.expected);
+    else mistake(tipOf(step), voice.expected);
   }
 
   function handleSrError(e: SRError) {
@@ -325,7 +328,7 @@ export default function GameScreen({ level, lang, mode, onModeChange, onExit }: 
     if (!voice || busy) return;
     await speak(text, lang.speech, 1);
     if (text === voice.expected) void succeed(canUseMic); // cards are the normal input when the mic can't be used
-    else mistake((step as VoiceStep).tip, voice.expected);
+    else if (step) mistake(tipOf(step), voice.expected);
   };
 
   const restart = () => {

@@ -60,3 +60,32 @@ describe('checkAnswer', () => {
     expect(r.heard).toContain('formwork');
   });
 });
+
+describe('every level, every language', () => {
+  it('has a shift for every profession', async () => {
+    const { professions } = await import('../lib/content');
+    for (const p of professions) expect(levels.some((l) => l.profession === p.id)).toBe(true);
+  });
+
+  it('accepts the model answer and rejects the wrong cards', () => {
+    for (const lv of levels) {
+      for (const lang of lv.languages) {
+        for (const s of lv.steps) {
+          if (s.type !== 'voice') continue;
+          const a = s.answer[lang];
+          expect(a, `${lv.id}/${s.id}/${lang}`).toBeDefined();
+          expect(checkAnswer(a!.expected, a!).accepted, `${lv.id}/${s.id}/${lang} expected`).toBe(true);
+          for (const d of a!.distractors) expect(checkAnswer(d, a!).accepted, `${lv.id}/${s.id}/${lang} "${d}"`).toBe(false);
+        }
+      }
+    }
+  });
+
+  it('checks Korean, Chinese and Japanese answers without relying on spaces', () => {
+    const step = levels.find((l) => l.id === 'builder-morning')!.steps.find((s) => s.id === 'formwork') as VoiceStep;
+    expect(checkAnswer('거푸집은 준비됐어요', step.answer.ko!).accepted).toBe(true);
+    expect(checkAnswer('模板准备好了可以浇筑', step.answer.zh!).accepted).toBe(true);
+    expect(checkAnswer('型枠の準備ができています', step.answer.ja!).accepted).toBe(true);
+    expect(checkAnswer('我需要卷尺', step.answer.zh!).accepted).toBe(false);
+  });
+});

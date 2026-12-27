@@ -1,10 +1,61 @@
 {
-  "_note": "speech = BCP-47 code passed to the Web Speech API. countries = shown in the FAQ.",
+  "_note": "Add a language = add one entry here + translations in phrases.json (and optionally in simulator levels). code = short id, speech = BCP-47 code for the Web Speech API, countries = shown in the FAQ.",
   "languages": [
-    { "code": "en", "speech": "en-US", "uz": "Ingliz tili", "short": "EN", "countries": "Buyuk Britaniya va boshqa ingliz tilli davlatlar" },
-    { "code": "ru", "speech": "ru-RU", "uz": "Rus tili",    "short": "RU", "countries": "Rossiya, Qozog'iston va MDH davlatlari" },
-    { "code": "de", "speech": "de-DE", "uz": "Nemis tili",  "short": "DE", "countries": "Germaniya, Avstriya" },
-    { "code": "ko", "speech": "ko-KR", "uz": "Koreys tili", "short": "KO", "countries": "Janubiy Koreya" },
-    { "code": "zh", "speech": "zh-CN", "uz": "Xitoy tili",  "short": "ZH", "countries": "Xitoy" }
+    {
+      "code": "en",
+      "speech": "en-US",
+      "uz": "Ingliz tili",
+      "short": "EN",
+      "countries": "Buyuk Britaniya va boshqa ingliz tilli davlatlar"
+    },
+    {
+      "code": "ru",
+      "speech": "ru-RU",
+      "uz": "Rus tili",
+      "short": "RU",
+      "countries": "Rossiya, Qozog'iston va MDH davlatlari"
+    },
+    {
+      "code": "de",
+      "speech": "de-DE",
+      "uz": "Nemis tili",
+      "short": "DE",
+      "countries": "Germaniya, Avstriya"
+    },
+    {
+      "code": "ko",
+      "speech": "ko-KR",
+      "uz": "Koreys tili",
+      "short": "KO",
+      "countries": "Janubiy Koreya"
+    },
+    {
+      "code": "zh",
+      "speech": "zh-CN",
+      "uz": "Xitoy tili",
+      "short": "ZH",
+      "countries": "Xitoy"
+    },
+    {
+      "code": "tr",
+      "speech": "tr-TR",
+      "uz": "Turk tili",
+      "short": "TR",
+      "countries": "Turkiya"
+    },
+    {
+      "code": "pl",
+      "speech": "pl-PL",
+      "uz": "Polyak tili",
+      "short": "PL",
+      "countries": "Polsha"
+    },
+    {
+      "code": "ja",
+      "speech": "ja-JP",
+      "uz": "Yapon tili",
+      "short": "JA",
+      "countries": "Yaponiya"
+    }
   ]
 }

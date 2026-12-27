@@ -20,6 +20,7 @@ export default function SimulatorApp({ onClose }: { onClose: () => void }) {
   const [{ mode, reason }, setModeState] = useState(() => initialMode());
   const [playing, setPlaying] = useState<Level | null>(null);
   const [langCode, setLangCode] = useState<LangCode>('en');
+  const [profFilter, setProfFilter] = useState<string>('all');
   const [locked, setLocked] = useState<Level | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [progress, setProgress] = useState(getProgress);
@@ -163,8 +164,23 @@ export default function SimulatorApp({ onClose }: { onClose: () => void }) {
             )}
             {!notice && modeNote[reason] && <p className="rounded-2xl bg-gold-soft p-3 text-[15px] text-navy">{t(modeNote[reason]!)}</p>}
 
+            <div>
+              <label htmlFor="sim-prof" className="mb-2 block font-bold text-navy">{t('Kasb')}</label>
+              <select
+                id="sim-prof"
+                value={profFilter}
+                onChange={(e) => setProfFilter(e.target.value)}
+                className="min-h-12 w-full rounded-2xl border-2 border-line bg-white px-3 text-[17px] font-semibold text-navy focus:border-blue"
+              >
+                <option value="all">{t(`Barcha kasblar (${levels.length} smena)`)}</option>
+                {professions.filter((p) => levels.some((lv) => lv.profession === p.id)).map((p) => (
+                  <option key={p.id} value={p.id}>{t(p.uz)}</option>
+                ))}
+              </select>
+            </div>
+
             <ul className="flex flex-col gap-3">
-              {levels.map((lv) => {
+              {levels.filter((lv) => profFilter === 'all' || lv.profession === profFilter).map((lv) => {
                 const prof = professions.find((p) => p.id === lv.profession);
                 const best = progress.best[lv.id];
                 const hasLang = lv.languages.includes(langCode);
@@ -195,9 +211,6 @@ export default function SimulatorApp({ onClose }: { onClose: () => void }) {
                   </li>
                 );
               })}
-              <li className="rounded-3xl border-2 border-dashed border-line p-4 text-[15px] text-muted">
-                {t("Tez orada: C — Hamshira, “Bemorni qabul qilish” va boshqa kasblar.")}
-              </li>
             </ul>
 
             <p className="text-[15px] text-muted">

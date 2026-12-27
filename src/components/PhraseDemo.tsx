@@ -49,7 +49,7 @@ export default function PhraseDemo({ profession, onProfession }: Props) {
 
             <fieldset>
               <legend className="mb-2 font-bold text-navy">{t('Qaysi tilda?')}</legend>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-5 lg:grid-cols-1">
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-2">
                 {languages.map((l) => {
                   const active = l.code === langCode;
                   return (
@@ -63,7 +63,7 @@ export default function PhraseDemo({ profession, onProfession }: Props) {
                       }}
                       className={`flex min-h-12 items-center gap-2 rounded-2xl border-2 px-3 text-left text-[16px] font-semibold transition ${
                         active ? 'border-navy bg-navy text-white' : 'border-line bg-white text-navy hover:border-blue'
-                      } ${l.code === 'zh' ? 'col-span-2 sm:col-span-1' : ''}`}
+                      }`}
                     >
                       <span className={`rounded-md px-1.5 py-0.5 text-xs font-bold ${active ? 'bg-gold text-navy' : 'bg-bg text-muted'}`}>{l.short}</span>
                       {t(l.uz)}

@@ -5,6 +5,8 @@
  * 2. Keywords: each required keyword (alternatives separated by "|") counts as found
  *    if it appears as a word, inside the text with spaces removed ("form work" →
  *    "formwork"), or as a near-miss of a long word (speech recognition typos).
+ *    Korean, Chinese and Japanese: a keyword counts if it appears anywhere in the text,
+ *    because these languages attach endings to words or write without spaces.
  * 3. Similarity with the expected/accepted answers (word overlap + letter edit distance).
  *
  * Accept if ≥ 70% of keywords are found OR similarity ≥ 0.75.
@@ -49,10 +51,14 @@ export function levenshtein(a: string, b: string): number {
   return prev[b.length];
 }
 
+/** Hangul, Chinese characters, Hiragana, Katakana. */
+const CJK = /[\p{Script=Hangul}\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
+
 function keywordFound(alternatives: string, words: string[], joined: string): boolean {
   return alternatives.split('|').some((raw) => {
     const alt = normalize(raw);
     if (!alt) return false;
+    if (CJK.test(alt)) return joined.includes(alt.replace(/ /g, ''));
     if (alt.includes(' ')) return ` ${words.join(' ')} `.includes(` ${alt} `) || joined.includes(alt.replace(/ /g, ''));
     if (words.includes(alt)) return true;
     if (alt.length >= 5 && joined.includes(alt)) return true;

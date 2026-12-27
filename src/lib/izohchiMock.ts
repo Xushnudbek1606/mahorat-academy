@@ -40,7 +40,8 @@ export function uzWords(text: string): string[] {
 // question words that say nothing about the phrase itself
 const STOP = new Set([
   'qanday', 'deyiladi', 'aytiladi', 'aytaman', 'deyman', 'deyishadi', 'deb', 'qilib', 'inglizcha', 'ruscha', 'nemischa',
-  'koreyscha', 'xitoycha', 'ingliz', 'rus', 'nemis', 'koreys', 'xitoy', 'tilida', 'tilda', 'ishda', 'menga', 'ayting',
+  'koreyscha', 'xitoycha', 'turkcha', 'polyakcha', 'yaponcha', 'ingliz', 'rus', 'nemis', 'koreys', 'xitoy', 'turk',
+  'polyak', 'yapon', 'tilida', 'tilda', 'ishda', 'menga', 'ayting',
   'iltimos', 'nima', 'kerak', 'va', 'bu', 'how', 'say',
 ]);
 

@@ -6,7 +6,8 @@ import programData from '../content/program.json';
 import pricingData from '../content/pricing.json';
 import faqData from '../content/faq.json';
 
-export type LangCode = 'en' | 'ru' | 'de' | 'ko' | 'zh';
+/** A language code from languages.json (en, ru, de, ko, zh, tr, pl, ja, …). Adding a language needs no code change. */
+export type LangCode = string;
 
 export interface Profession { id: string; icon: string; uz: string }
 export interface Language { code: LangCode; speech: string; uz: string; short: string; countries: string }

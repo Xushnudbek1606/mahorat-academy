@@ -26,13 +26,25 @@ export default function World2D({ level, state, onInteract }: WorldProps) {
   };
 
   const construction = level.scene === 'construction';
+  const workplace = level.scene === 'workplace';
   return (
     <div className="relative h-full w-full select-none overflow-hidden">
       {/* backdrop */}
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden="true">
         <rect width="100" height="35" fill="#cfe8ff" />
-        <rect y="35" width="100" height="65" fill={construction ? '#d9c39a' : '#9cc47a'} />
-        {construction ? (
+        <rect y="35" width="100" height="65" fill={construction ? '#d9c39a' : workplace ? '#c9ced6' : '#9cc47a'} />
+        {workplace ? (
+          <>
+            <rect width="100" height="35" fill="#e9eef5" />
+            <rect y="26" width="100" height="2.5" fill="#2F6BDB" />
+            <rect x="10" y="8" width="10" height="27" fill="#8a5a2b" />
+            <rect x="55" y="6" width="26" height="14" fill="#9fd0ff" />
+            <rect x="35" y="52" width="30" height="4" fill="#8a5a2b" />
+            <rect x="2" y="40" width="6" height="30" fill="#9aa3b2" />
+            <rect x="2.5" y="44" width="5" height="5" fill="#F2B33D" />
+            <rect x="2.5" y="54" width="5" height="5" fill="#c0623f" />
+          </>
+        ) : construction ? (
           <>
             <rect x="82" y="5" width="3" height="30" fill="#F2B33D" />
             <rect x="55" y="5" width="30" height="2.5" fill="#F2B33D" />
